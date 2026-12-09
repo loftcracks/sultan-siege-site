@@ -1,0 +1,36 @@
+---
+// Ana sayfa vitrin kartı: görsel + logo (sol üst, koyu degrade bant), tür etiketi (gövdenin ilk satırı),
+// 2 cümle, 3 madde, resmî App Store rozeti + "Oyunu incele", fiyat satırı.
+import { Picture } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import OyunLogosu from './OyunLogosu.astro';
+import AppStoreRozeti from './AppStoreRozeti.astro';
+import Buton from './Buton.astro';
+import Ikon from './Ikon.astro';
+import { yol, type Dil } from '../rotalar';
+import { t } from '../i18n';
+interface Props { oyun: CollectionEntry<'oyunlar'>; dil: Dil; }
+const { oyun, dil } = Astro.props;
+const d = oyun.data;
+const m = t(dil);
+const sayfa = yol(d.kimlik, dil);
+---
+<article class="oyun-karti">
+  <div class="oyun-karti-gorsel">
+    <Picture src={d.kartGorsel} alt={d.kartAlt} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 800, 1200]} sizes="(max-width: 900px) calc(100vw - 32px), 580px" loading="lazy" decoding="async" />
+    {d.kimlik === 'wos'
+      ? <OyunLogosu oyun="wos" dil={dil} sinif="oyun-karti-logo" genislik={200} />
+      : <OyunLogosu oyun={d.kimlik} dil={dil} sinif="oyun-karti-logo" yalnizSimge />}
+  </div>
+  <div class="oyun-karti-govde">
+    <span class="etiket-pill">{d.tur}</span>
+    <h3><a href={sayfa}>{d.ad}{d.altAd && dil === 'tr' && <span class="ikincil-metin"> · {d.altAd}</span>}</a></h3>
+    <p>{d.kartAciklama}</p>
+    <ul class="maddeler">{d.maddeler.map((md) => <li><Ikon ad="tik" /><span>{md}</span></li>)}</ul>
+    <div class="eylemler">
+      <AppStoreRozeti dil={dil} url={d.appStoreUrl} oyun={d.ad} />
+      <Buton href={sayfa} tur="ikincil" ek={d.ad}>{m.oyunuIncele}</Buton>
+    </div>
+    <p class="fiyat-satir">{m.ucretsiz}</p>
+  </div>
+</article>

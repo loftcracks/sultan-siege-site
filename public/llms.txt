@@ -1,0 +1,22 @@
+# Sultan Siege Studio
+
+> Sultan Siege Studio is an independent game studio in Türkiye that develops strategy games for iOS. Its games turn sieges, sea power and command into game rules. Both games are free to download on the App Store and offer optional in-app purchases.
+
+## Games
+
+- [War of Sultan](https://sultansiege.site/war-of-sultan/en/): Real-time 1v1 card duel (iOS, December 2026). Players deploy troops with an 8-card deck, then take personal command of one soldier with a joystick; three-minute matches over six towers on both banks of a river. App Store: https://apps.apple.com/app/id6841590605
+- [Banners & Sails](https://sultansiege.site/banners-and-sails/en/): City building and raids (iOS, December 2026). Players pick the Ottomans, Romans, Vikings or Chinese, build a harbor city on a strait and raid rival cities by land and sea. Turkish name: İskele Sancak. App Store: https://apps.apple.com/app/id6837544504
+
+## Support
+
+- [War of Sultan support](https://sultansiege.site/war-of-sultan/en/support/)
+- [Banners & Sails support](https://sultansiege.site/banners-and-sails/en/support/)
+- [Fatih Wars support and legal pages](https://sultansiege.site/fatih-wars/en/)
+- [Contact](https://sultansiege.site/en/contact/): destek@sultansiege.site
+
+## Studio
+
+- [About](https://sultansiege.site/en/about/)
+- [Press kit](https://sultansiege.site/en/press/)
+- [Legal information](https://sultansiege.site/en/legal/)
+- Turkish home page: https://sultansiege.site/

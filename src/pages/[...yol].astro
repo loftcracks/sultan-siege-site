@@ -1,0 +1,29 @@
+---
+// Tüm sayfalar TEK rota tablosundan (src/rotalar.ts) üretilir — korunan yollar dahil.
+import { ROTALAR, DILLER, type Dil, type Rota } from '../rotalar';
+import AnaSayfa from '../gorunum/AnaSayfa.astro';
+import OyunSayfasi from '../gorunum/OyunSayfasi.astro';
+import FwMerkez from '../gorunum/FwMerkez.astro';
+import YasalSayfasi from '../gorunum/YasalSayfasi.astro';
+import OrtakYasal from '../gorunum/OrtakYasal.astro';
+import Hakkimizda from '../gorunum/Hakkimizda.astro';
+import Iletisim from '../gorunum/Iletisim.astro';
+import Basin from '../gorunum/Basin.astro';
+import Kunye from '../gorunum/Kunye.astro';
+
+export function getStaticPaths() {
+  return ROTALAR.flatMap((rota) => DILLER.map((dil) => {
+    const ham = rota.yol[dil].replace(/^\/|\/$/g, '');
+    return { params: { yol: ham === '' ? undefined : ham }, props: { rota, dil } };
+  }));
+}
+
+interface Props { rota: Rota; dil: Dil; }
+const { rota, dil } = Astro.props;
+const GORUNUM = {
+  ana: AnaSayfa, oyun: OyunSayfasi, 'fw-merkez': FwMerkez, yasal: YasalSayfasi, 'ortak-yasal': OrtakYasal,
+  hakkimizda: Hakkimizda, iletisim: Iletisim, basin: Basin, kunye: Kunye,
+} as const;
+const Gorunum = GORUNUM[rota.tur];
+---
+<Gorunum rota={rota} dil={dil} />

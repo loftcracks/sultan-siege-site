@@ -1,0 +1,52 @@
+---
+// Üst bant: logo (ikon + gerçek metin wordmark) · Oyunlar · Hakkımızda · Basın · İletişim · TR|EN.
+// Mobil (≤900 px): <details>/<summary> menü paneli (JS yok), 44×44 ikon butonu.
+import { Picture } from 'astro:assets';
+import Ikon from './Ikon.astro';
+import ikon from '../gorsel/studyo/ikon.png';
+import { yol, type Dil, type Rota } from '../rotalar';
+import { t } from '../i18n';
+interface Props { dil: Dil; rota?: Rota; }
+const { dil, rota } = Astro.props;
+const m = t(dil);
+const ogeler = [
+  { ad: m.oyunlar, href: yol('ana', dil) + '#oyunlar', aktif: rota?.tur === 'oyun' },
+  { ad: m.hakkimizda, href: yol('hakkimizda', dil), aktif: rota?.kimlik === 'hakkimizda' },
+  { ad: m.basin, href: yol('basin', dil), aktif: rota?.kimlik === 'basin' },
+  { ad: m.iletisim, href: yol('iletisim', dil), aktif: rota?.kimlik === 'iletisim' },
+];
+const dilYolu = (d: Dil) => (rota ? rota.yol[d] : yol('ana', d));
+---
+<header class="ust">
+  <div class="ic">
+    <a class="marka" href={yol('ana', dil)}>
+      <Picture src={ikon} alt={dil === 'tr' ? 'Sultan Siege Studio logosu' : 'Sultan Siege Studio logo'} formats={['avif', 'webp']} fallbackFormat="webp" widths={[40, 80]} sizes="40px" loading="eager" decoding="async" />
+      <span>Sultan Siege Studio</span>
+    </a>
+    <nav aria-label={m.menuEtiket}>
+      <ul class="menu-masa">
+        {ogeler.map((o) => <li><a href={o.href} aria-current={o.aktif ? 'page' : undefined}>{o.ad}</a></li>)}
+      </ul>
+    </nav>
+    <div class="dil dil-masa" role="group" aria-label={m.dilEtiket}>
+      <a href={dilYolu('tr')} lang="tr" hreflang="tr" aria-current={dil === 'tr' ? 'true' : undefined}>TR</a>
+      <span class="dil-ayrac" aria-hidden="true">|</span>
+      <a href={dilYolu('en')} lang="en" hreflang="en" aria-current={dil === 'en' ? 'true' : undefined}>EN</a>
+    </div>
+    <details class="menu-mobil">
+      <summary aria-label={m.menuAc}><span class="ikon-ac"><Ikon ad="menu" /></span><span class="ikon-kapat"><Ikon ad="kapat" /></span></summary>
+      <div class="menu-panel">
+        <nav aria-label={m.menuEtiket}>
+          <ul>
+            {ogeler.map((o) => <li><a href={o.href} aria-current={o.aktif ? 'page' : undefined}>{o.ad}</a></li>)}
+          </ul>
+        </nav>
+        <div class="dil" role="group" aria-label={m.dilEtiket}>
+          <a href={dilYolu('tr')} lang="tr" hreflang="tr" aria-current={dil === 'tr' ? 'true' : undefined}>Türkçe</a>
+          <span class="dil-ayrac" aria-hidden="true">|</span>
+          <a href={dilYolu('en')} lang="en" hreflang="en" aria-current={dil === 'en' ? 'true' : undefined}>English</a>
+        </div>
+      </div>
+    </details>
+  </div>
+</header>

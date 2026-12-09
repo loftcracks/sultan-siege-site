@@ -1,0 +1,89 @@
+---
+// Yasal: künye (kişi adı YOK; veri sorumlusu satırı oyunların gizlilik/koşullar metinlerinde kalır), site gizlilik notu
+// (§13: Cloudflare'in anonim ölçümü açıkça yazılır; "çerez/izleyici yok" iddiası YAZILMAZ), tüm yasal sayfalar, lisans.
+import Temel from '../duzen/Temel.astro';
+import { EPOSTA, OYUN_AD, SAYFA_AD, YASAL_SAYFALAR, yol, yasalKimlik, type Dil, type Oyun, type Rota } from '../rotalar';
+interface Props { rota: Rota; dil: Dil; }
+const { rota, dil } = Astro.props;
+const I = {
+  tr: {
+    h1: 'Yasal bilgiler',
+    giris: 'Künye, bu web sitesinin gizlilik notu ve oyunlarımızın yasal sayfaları.',
+    kunyeB: 'Künye',
+    siteB: 'Bu web sitesi hakkında gizlilik notu',
+    site: [
+      'Bu web sitesinde form, hesap ya da kayıt yoktur; bizimle yalnız e-postayla iletişim kurabilirsin. Site, kendi barındırdığı yazı tipi ve görsellerle sunulur.',
+      'Site Cloudflare üzerinden sunulur. Cloudflare, siteyi korumak ve hızlı ulaştırmak için bağlantıya ilişkin teknik verileri işler; ayrıca sayfa görüntülemelerine dair anonim ölçüm (Cloudflare Web Analytics) ve ağ hata raporları toplayabilir. Bu ölçümü yalnız toplu ziyaret bilgisi olarak görürüz; ziyaretçileri tanımlamak için kullanmayız. Cloudflare\'in veri işleme koşulları kendi gizlilik politikasında yer alır.',
+      'Sunucumuz, güvenlik ve arıza giderme amacıyla teknik erişim kayıtları tutar.',
+      'Oyunlarımızın topladığı veriler bu notun konusu değildir; her oyunun kendi gizlilik politikasında açıklanır (aşağıdaki liste).',
+    ],
+    oyunlarB: 'Oyunlarımızın yasal sayfaları',
+    eskiB: 'Ortak eski adresler',
+    eski: 'Fatih Wars ve War of Sultan metinlerini birlikte taşıyan eski adresler:',
+    guvenlikB: 'Güvenlik bildirimi',
+    guvenlik: 'Bir güvenlik açığı bildirmek için iletişim bilgisi:',
+    lisansB: 'Yazı tipi lisansı',
+    lisans: 'Bu site Manrope yazı tipini kullanır (The Manrope Project Authors, SIL Open Font License 1.1).',
+    lisansMetni: 'Lisans metni',
+  },
+  en: {
+    h1: 'Legal information',
+    giris: 'Imprint, the privacy note for this website and the legal pages of our games.',
+    kunyeB: 'Imprint',
+    siteB: 'Privacy note for this website',
+    site: [
+      'This website has no forms, accounts or sign-ups; you can reach us only by e-mail. The site serves its own fonts and images.',
+      'The site is delivered through Cloudflare. Cloudflare processes technical connection data to protect the site and deliver it quickly, and it may also collect anonymous page view measurements (Cloudflare Web Analytics) and network error reports. We see this only as aggregate visit information and do not use it to identify visitors. Cloudflare\'s processing terms are set out in its own privacy policy.',
+      'Our server keeps technical access logs for security and troubleshooting.',
+      'Data collected by our games is not covered by this note; each game explains it in its own privacy policy (see the list below).',
+    ],
+    oyunlarB: 'Legal pages of our games',
+    eskiB: 'Shared legacy addresses',
+    eski: 'Legacy addresses that carry the Fatih Wars and War of Sultan texts together:',
+    guvenlikB: 'Security contact',
+    guvenlik: 'Contact details for reporting a security issue:',
+    lisansB: 'Typeface license',
+    lisans: 'This site uses the Manrope typeface (The Manrope Project Authors, SIL Open Font License 1.1).',
+    lisansMetni: 'License text',
+  },
+}[dil];
+const oyunlar: Oyun[] = ['wos', 'bs', 'fw'];
+---
+<Temel dil={dil} rota={rota}>
+  <div class="ic">
+    <div class="sayfa-bas">
+      <h1>{I.h1}</h1>
+      <p class="giris">{I.giris}</p>
+    </div>
+    <div class="duz-metin">
+      <section aria-labelledby="kunye">
+        <h2 id="kunye">{I.kunyeB}</h2>
+        <p>Sultan Siege Studio <span aria-hidden="true">·</span> Türkiye <span aria-hidden="true">·</span> <a href={`mailto:${EPOSTA}`}>{EPOSTA}</a></p>
+      </section>
+      <section aria-labelledby="site-gizlilik">
+        <h2 id="site-gizlilik">{I.siteB}</h2>
+        {I.site.map((p) => <p>{p}</p>)}
+      </section>
+      <section aria-labelledby="oyun-yasal">
+        <h2 id="oyun-yasal">{I.oyunlarB}</h2>
+        {oyunlar.map((o) => (
+          <>
+            <h3>{OYUN_AD[o]}</h3>
+            <ul>{YASAL_SAYFALAR.map((s) => <li><a class="btn-ucuncul" href={yol(yasalKimlik(o, s), dil)}>{SAYFA_AD[s][dil]}</a></li>)}</ul>
+          </>
+        ))}
+        <h3>{I.eskiB}</h3>
+        <p>{I.eski}</p>
+        <ul>{YASAL_SAYFALAR.map((s) => <li><a class="btn-ucuncul" href={yol(`ortak-${s}`, dil)}>{SAYFA_AD[s][dil]}</a></li>)}</ul>
+      </section>
+      <section aria-labelledby="guvenlik">
+        <h2 id="guvenlik">{I.guvenlikB}</h2>
+        <p>{I.guvenlik} <a href="/.well-known/security.txt">security.txt</a></p>
+      </section>
+      <section aria-labelledby="lisans">
+        <h2 id="lisans">{I.lisansB}</h2>
+        <p>{I.lisans} <a href="/font/OFL-Manrope.txt">{I.lisansMetni}</a></p>
+      </section>
+    </div>
+  </div>
+</Temel>

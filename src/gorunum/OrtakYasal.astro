@@ -1,0 +1,37 @@
+---
+// Ortak eski adres (Fatih Wars'ın App Store kaydındaki yol): önce Fatih Wars, sonra War of Sultan metni, ikisi de birebir.
+// Üstte "Oynadığın oyunu seç" (FW · WoS · B&S kendi sayfaları). B&S metni EKLENMEZ. noindex, follow + kendi canonical'ı.
+import Temel from '../duzen/Temel.astro';
+import YasalMetin from '../bilesenler/YasalMetin.astro';
+import { yasalGovde, basliklariIndir } from '../lib/yasal.mjs';
+import { ORTAK_SIRA, OYUN_AD, OYUN_SLUG, SAYFA_AD, yol, yasalKimlik, type Dil, type Oyun, type Rota } from '../rotalar';
+import { t } from '../i18n';
+interface Props { rota: Rota; dil: Dil; }
+const { rota, dil } = Astro.props;
+const m = t(dil);
+const sayfa = rota.sayfa!;
+const secim: Oyun[] = ['fw', 'wos', 'bs'];
+---
+<Temel dil={dil} rota={rota}>
+  <div class="ic yasal-duzen yasal-tek">
+    <div>
+      <div class="ortak-giris">
+        <h1>{SAYFA_AD[sayfa][dil]}</h1>
+        <p>{m.ortakGiris}</p>
+        <h2 class="gorunmez">{m.oyunSec}</h2>
+        <ul class="kart-izgara" aria-label={m.oyunSec}>
+          {secim.map((o) => (
+            <li><a class="kart-buton" href={yol(yasalKimlik(o, sayfa), dil)}><span><strong>{OYUN_AD[o]}</strong><span>{SAYFA_AD[sayfa][dil]}</span></span></a></li>
+          ))}
+        </ul>
+      </div>
+      {ORTAK_SIRA.map((o) => (
+        <section class="oyun-bolum" id={OYUN_SLUG[o]} aria-labelledby={`${OYUN_SLUG[o]}-ad`}>
+          <h2 id={`${OYUN_SLUG[o]}-ad`}>{OYUN_AD[o]}</h2>
+          <p><a class="btn-ucuncul" href={yol(yasalKimlik(o, sayfa), dil)}>{m.yalnizBuOyun}</a></p>
+          <YasalMetin oyun={o} sayfa={sayfa} dil={dil} html={basliklariIndir(yasalGovde(o, sayfa, dil))} />
+        </section>
+      ))}
+    </div>
+  </div>
+</Temel>

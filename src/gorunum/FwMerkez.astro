@@ -1,0 +1,25 @@
+---
+// Fatih Wars destek merkezi: vitrinde ve ana menüde YOK; yalnız alt bilgiden ulaşılır. Durum anlatımı yok.
+import Temel from '../duzen/Temel.astro';
+import OyunLogosu from '../bilesenler/OyunLogosu.astro';
+import DestekKartlari from '../bilesenler/DestekKartlari.astro';
+import { EPOSTA, type Dil, type Rota } from '../rotalar';
+import { t } from '../i18n';
+interface Props { rota: Rota; dil: Dil; }
+const { rota, dil } = Astro.props;
+const giris = dil === 'tr'
+  ? 'Fatih Wars oyuncuları için destek, gizlilik politikası, kullanım koşulları ve hesap silme sayfaları.'
+  : 'Support, privacy policy, terms of use and account deletion pages for Fatih Wars players.';
+const og = { yol: '/og/fatih-wars.jpg', alt: dil === 'tr' ? 'Fatih Wars logosu ve karakterleri' : 'Fatih Wars logo and characters' };
+---
+<Temel dil={dil} rota={rota} og={og}>
+  <div class="ic">
+    <div class="sayfa-bas">
+      <OyunLogosu oyun="fw" dil={dil} genislik={200} oncelik />
+      <h1>Fatih Wars</h1>
+      <p class="giris">{giris}</p>
+    </div>
+    <DestekKartlari oyun="fw" dil={dil} />
+    <p>{t(dil).epostaSatir} <a href={`mailto:${EPOSTA}`}>{EPOSTA}</a></p>
+  </div>
+</Temel>

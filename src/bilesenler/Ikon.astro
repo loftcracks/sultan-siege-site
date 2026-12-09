@@ -1,0 +1,25 @@
+---
+// Satır içi SVG ikon seti (2 px çizgi, yuvarlak uç, 24 px ızgara; özgün çizim). Dekoratif: aria-hidden.
+interface Props { ad: keyof typeof YOLLAR; }
+const YOLLAR = {
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  kapat: '<path d="M6 6l12 12M18 6L6 18"/>',
+  ok: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  asagi: '<path d="M6 9l6 6 6-6"/>',
+  sag: '<path d="M9 6l6 6-6 6"/>',
+  tik: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  kale: '<path d="M5 21V9h2V5h3v3h4V5h3v4h2v12z"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/>',
+  telefon: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+  goz: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+  kalkan: '<path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+  belge: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+  soru: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/>',
+  sil: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
+  posta: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/>',
+  gazete: '<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/>',
+  indir: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+  oyun: '<rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 14h.01"/>',
+};
+const { ad } = Astro.props;
+---
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" set:html={YOLLAR[ad]} />

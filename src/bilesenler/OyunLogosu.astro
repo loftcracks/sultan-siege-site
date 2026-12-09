@@ -1,0 +1,38 @@
+---
+// Oyun logosu — TEK değişim noktası.
+// War of Sultan / Fatih Wars: saydam resmî logo görseli.
+// Banners & Sails: resmî kare logo (src/gorsel/bs/logo_kare.webp; gemi + "BANNERS & SAILS", opak) + yanında gerçek metin
+// "Banners & Sails" (TR'de alt satır "İskele Sancak"). Saydam yatay logo gelirse src/gorsel/bs/logo.png olarak koymak
+// YETER: bileşen dosyayı kendiliğinden bulur ve yalnız görseli gösterir. Kare logo yoksa uygulama ikonuna düşer.
+// yalnizSimge: yalnız kare görsel (oyun kartı görselinin sol üstü için).
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { Dil, Oyun } from '../rotalar';
+import { OYUN_AD } from '../rotalar';
+import wosLogo from '../gorsel/wos/logo.png';
+import fwLogo from '../gorsel/fw/logo.png';
+import bsIkon from '../gorsel/bs/ikon.png';
+
+interface Props { oyun: Oyun; dil: Dil; sinif?: string; genislik?: number; oncelik?: boolean; yalnizSimge?: boolean; }
+const { oyun, dil, sinif = '', genislik = 320, oncelik = false, yalnizSimge = false } = Astro.props;
+
+const ilk = (g: Record<string, { default: ImageMetadata }>) => Object.values(g)[0]?.default;
+const bsYatay = ilk(import.meta.glob<{ default: ImageMetadata }>('../gorsel/bs/logo.{png,webp}', { eager: true }));
+const bsKare = ilk(import.meta.glob<{ default: ImageMetadata }>('../gorsel/bs/logo_kare.{webp,png,jpg}', { eager: true })) ?? bsIkon;
+const logo: ImageMetadata | undefined = oyun === 'wos' ? wosLogo : oyun === 'fw' ? fwLogo : bsYatay;
+const altAd = oyun === 'bs' && dil === 'tr' ? 'İskele Sancak' : undefined;
+const ad = OYUN_AD[oyun];
+const kareAlt = bsKare === bsIkon ? (dil === 'tr' ? `${ad} uygulama ikonu` : `${ad} app icon`) : (dil === 'tr' ? `${ad} logosu` : `${ad} logo`);
+const kareBoy = yalnizSimge ? 88 : 96;
+const yukleme = oncelik ? 'eager' : 'lazy';
+---
+{logo ? (
+  <Picture src={logo} alt={altAd ? `${ad} · ${altAd}` : ad} formats={['avif', 'webp']} fallbackFormat="webp" widths={[genislik, genislik * 2]} sizes={`${genislik}px`} class={sinif} loading={yukleme} decoding="async" />
+) : yalnizSimge ? (
+  <Picture src={bsKare} alt={kareAlt} formats={['avif', 'webp']} fallbackFormat="webp" widths={[kareBoy, kareBoy * 2]} sizes={`${kareBoy}px`} class={`oyun-logo-kare ${sinif}`} loading={yukleme} decoding="async" />
+) : (
+  <span class={`oyun-logo-yazi ${sinif}`}>
+    <Picture src={bsKare} alt={kareAlt} formats={['avif', 'webp']} fallbackFormat="webp" widths={[kareBoy, kareBoy * 2]} sizes={`${kareBoy}px`} loading={yukleme} decoding="async" />
+    <span><b>{ad}</b>{altAd && <i>{altAd}</i>}</span>
+  </span>
+)}

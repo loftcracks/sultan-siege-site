@@ -1,0 +1,24 @@
+---
+// İki dilli 404 (Caddy handle_errors bu dosyayı 404 koduyla sunar). noindex; canonical/hreflang yok.
+import Temel from '../duzen/Temel.astro';
+import Buton from '../bilesenler/Buton.astro';
+import { yol } from '../rotalar';
+---
+<Temel dil="tr" baslik="Sayfa bulunamadı — Sultan Siege Studio" aciklama="Aradığın sayfa burada değil. Ana sayfaya, oyunlarımıza ya da destek ve iletişim sayfasına buradan dönebilirsin." noindex>
+  <div class="ic yok">
+    <h1>Sayfa bulunamadı</h1>
+    <p>Aradığın sayfa burada değil.</p>
+    <div class="btn-grup">
+      <Buton href={yol('ana', 'tr')} tur="birincil">Ana sayfa</Buton>
+      <Buton href={yol('ana', 'tr') + '#oyunlar'} tur="ikincil">Oyunlar</Buton>
+      <Buton href={yol('iletisim', 'tr')} tur="ikincil">Destek ve iletişim</Buton>
+    </div>
+    <h2 lang="en">Page not found</h2>
+    <p lang="en">The page you are looking for is not here.</p>
+    <div class="btn-grup" lang="en">
+      <Buton href={yol('ana', 'en')} tur="birincil">Home</Buton>
+      <Buton href={yol('ana', 'en') + '#oyunlar'} tur="ikincil">Games</Buton>
+      <Buton href={yol('iletisim', 'en')} tur="ikincil">Support and contact</Buton>
+    </div>
+  </div>
+</Temel>

@@ -1,0 +1,20 @@
+---
+// "Destek ve yasal" kart butonları: ikon + başlık + oyun adı alt satırı (tüm kart tıklanır). Korunan yollara gider.
+import Ikon from './Ikon.astro';
+import { OYUN_AD, SAYFA_AD, YASAL_SAYFALAR, yol, yasalKimlik, type Dil, type Oyun, type YasalSayfa } from '../rotalar';
+import { t } from '../i18n';
+interface Props { oyun: Oyun; dil: Dil; haric?: YasalSayfa; }
+const { oyun, dil, haric } = Astro.props;
+const IKON = { destek: 'soru', gizlilik: 'kalkan', kosullar: 'belge', 'hesap-silme': 'sil' } as const;
+const sira: YasalSayfa[] = ['destek', ...YASAL_SAYFALAR.filter((s) => s !== 'destek')];
+---
+<ul class="kart-izgara">
+  {sira.filter((s) => s !== haric).map((s) => (
+    <li>
+      <a class="kart-buton" href={yol(yasalKimlik(oyun, s), dil)}>
+        <Ikon ad={IKON[s]} />
+        <span><strong>{SAYFA_AD[s][dil]}</strong><span>{OYUN_AD[oyun]} · {t(dil).kartAciklama[s]}</span></span>
+      </a>
+    </li>
+  ))}
+</ul>

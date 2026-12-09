@@ -1,0 +1,73 @@
+---
+// Sayfa iskeleti. Tek harici CSS; satır içi stil/betik yok (CSP style-src 'self'). Yalnız ana sayfada davet.js (harici).
+import '../stil/site.css';
+import fontLatin from '../font/manrope-latin.woff2?url';
+import fontLatinExt from '../font/manrope-latin-ext.woff2?url';
+import SeoBas from '../bilesenler/SeoBas.astro';
+import Baslik from '../bilesenler/Baslik.astro';
+import AltBilgi from '../bilesenler/AltBilgi.astro';
+import Kirinti from '../bilesenler/Kirinti.astro';
+import JsonLd from '../bilesenler/JsonLd.astro';
+import { surumlu } from '../lib/surum';
+import { organizasyon, webSitesi, webSayfasi, kirintiListesi } from '../lib/sema';
+import { t } from '../i18n';
+import type { Dil, Rota } from '../rotalar';
+
+interface Props {
+  dil: Dil;
+  rota?: Rota;
+  baslik?: string;
+  aciklama?: string;
+  og?: { yol: string; alt: string };
+  appId?: string;
+  ekSema?: Record<string, unknown>[];
+  davet?: boolean;
+  onYukle?: { srcset: string; sizes: string; type: string };
+  noindex?: boolean;
+  kirintiYok?: boolean;
+}
+const { dil, rota, og, appId, ekSema = [], davet = false, onYukle, noindex = false, kirintiYok = false } = Astro.props;
+const baslik = Astro.props.baslik ?? rota!.baslik[dil];
+const aciklama = Astro.props.aciklama ?? rota!.aciklama[dil];
+const ogVarsayilan = {
+  yol: '/og/studyo.jpg',
+  alt: dil === 'tr' ? 'Sultan Siege Studio kale ikonu; arkada War of Sultan savaş alanı ve Banners & Sails limanı' : 'Sultan Siege Studio castle icon over the War of Sultan battlefield and a Banners & Sails harbor',
+};
+const grafik: Record<string, unknown>[] = [organizasyon(), webSitesi()];
+if (rota) {
+  grafik.push(webSayfasi(rota, dil));
+  const k = kirintiListesi(rota, dil);
+  if (k) grafik.push(k);
+}
+grafik.push(...ekSema);
+---
+<!doctype html>
+<html lang={dil}>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<SeoBas rota={rota} dil={dil} baslik={baslik} aciklama={aciklama} og={og ?? ogVarsayilan} appId={appId} noindex={noindex} />
+<meta name="theme-color" content="#0E131A" />
+<meta name="color-scheme" content="dark" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<link rel="icon" href={surumlu('/favicon.ico')} sizes="48x48" />
+<link rel="icon" type="image/png" sizes="32x32" href={surumlu('/gorsel/favicon-32.png')} />
+<link rel="icon" type="image/png" sizes="16x16" href={surumlu('/gorsel/favicon-16.png')} />
+<link rel="apple-touch-icon" sizes="180x180" href={surumlu('/apple-touch-icon.png')} />
+<link rel="manifest" href={surumlu('/site.webmanifest')} />
+<link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={fontLatinExt} as="font" type="font/woff2" crossorigin />
+{onYukle && <link rel="preload" as="image" imagesrcset={onYukle.srcset} imagesizes={onYukle.sizes} type={onYukle.type} fetchpriority="high" />}
+<JsonLd veri={{ '@context': 'https://schema.org', '@graph': grafik }} />
+</head>
+<body>
+<a class="atla" href="#icerik">{t(dil).atla}</a>
+<Baslik dil={dil} rota={rota} />
+<main id="icerik" tabindex="-1">
+  {rota && !kirintiYok && <Kirinti rota={rota} dil={dil} />}
+  <slot />
+</main>
+<AltBilgi dil={dil} />
+{davet && <script src={surumlu('/davet.js')} defer is:inline></script>}
+</body>
+</html>

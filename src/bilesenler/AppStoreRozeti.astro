@@ -1,0 +1,13 @@
+---
+// Apple'ın resmî "Download on the App Store" rozeti (siyah, gri kenarlı; dil başına), DEĞİŞTİRİLMEDEN <img> olarak.
+// Odak halkası rozetin kendisine değil sarmalayıcıya uygulanır. Hedef: aynı sekme (iOS'ta App Store uygulamasını açar).
+import { surumlu } from '../lib/surum';
+import { t } from '../i18n';
+import type { Dil } from '../rotalar';
+interface Props { dil: Dil; url: string; oyun: string; }
+const { dil, url, oyun } = Astro.props;
+const dosya = dil === 'tr' ? '/gorsel/rozet/rozet_black_tr-tr.svg' : '/gorsel/rozet/rozet_black_en-us.svg';
+// SVG viewBox oranı (40 px yükseklik): TR 151.29018 × 40, EN 119.66407 × 40
+const genislik = dil === 'tr' ? 182 : 144;
+---
+<a class="rozet" href={url}><img src={surumlu(dosya)} width={genislik} height="48" alt={t(dil).rozetAlt} /><span class="gorunmez"> — {oyun}</span></a>

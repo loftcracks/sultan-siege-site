@@ -1,0 +1,102 @@
+{
+  "_not": "Yasal metinlerin bayt bayt kopyası. Kaynak: war-of-sultan deposu (oyunun gösterdiği metin). Elle düzenleme yok; scripts/yasal_esitle.mjs yazar.",
+  "tarih": "2026-12-09",
+  "dosyalar": {
+    "wos/gizlilik.tr.txt": {
+      "kaynak": "client/data/legal_gizlilik.txt",
+      "sha256": "64d522a8852dd6d2d9ef559898d3bd0a6cc9b41224fff20812d6b92f88227dc9"
+    },
+    "wos/gizlilik.en.txt": {
+      "kaynak": "client/data/legal_gizlilik_en.txt",
+      "sha256": "42374ba3f6e0b32b0009dc15495c5af2214156b45c24a1000e99630c83341e19"
+    },
+    "wos/kosullar.tr.txt": {
+      "kaynak": "client/data/legal_kosullar.txt",
+      "sha256": "e82ace8fd1f71361be33176139cc307e8e9944bd1e0e7bcaf668633d55503e12"
+    },
+    "wos/kosullar.en.txt": {
+      "kaynak": "client/data/legal_kosullar_en.txt",
+      "sha256": "8db7cd0cdff4ab0f3ecacbe7aab0d77ba58f11fc48e1c17cb181c6ec08a27b65"
+    },
+    "wos/destek.tr.txt": {
+      "kaynak": "client/data/legal_destek.txt",
+      "sha256": "f241c243eb7e0719d5ae1d08dd367dc7a2f42c7c3184b31cf41a12ba340ecb2f"
+    },
+    "wos/destek.en.txt": {
+      "kaynak": "client/data/legal_destek_en.txt",
+      "sha256": "b5bcda7a853111ade3cd480802fd5df0ecec55bfacac6dc0b2aaa23a2a529da8"
+    },
+    "wos/hesap-silme.tr.html": {
+      "kaynak": "site/sayfalar/hesap-silme.tr.html",
+      "sha256": "c2dfa66506a8a1cd10bbd59b2fac3998120c36d3003147ec9ca2fc069f2d161a"
+    },
+    "wos/hesap-silme.en.html": {
+      "kaynak": "site/sayfalar/hesap-silme.en.html",
+      "sha256": "0ad25faafd754f64a900654c6c4f5546a322df5f6da4bdf6e3384c3d17ffff98"
+    },
+    "fw/gizlilik.tr.txt": {
+      "kaynak": "site/fatih-wars/legal_gizlilik.txt",
+      "sha256": "69819c54c91ebaede44f382bfd6461a524f30d2698379e159a1be40c3be7d4da"
+    },
+    "fw/gizlilik.en.txt": {
+      "kaynak": "site/fatih-wars/legal_gizlilik_en.txt",
+      "sha256": "c13c252721f0704e06c446cf7dc58fa3d365d3b1944a36db2b873de9b3f7c5bf"
+    },
+    "fw/kosullar.tr.txt": {
+      "kaynak": "site/fatih-wars/legal_kosullar.txt",
+      "sha256": "ddf6e4aa0d378fc3c4198941739fbd9126fce1dd7c9fe0bb201f86e45de9999b"
+    },
+    "fw/kosullar.en.txt": {
+      "kaynak": "site/fatih-wars/legal_kosullar_en.txt",
+      "sha256": "26582cb7452d2c911887d2ad50176ad460b60a68cc478e22d98219c2beab4acb"
+    },
+    "fw/destek.tr.txt": {
+      "kaynak": "site/fatih-wars/legal_destek.txt",
+      "sha256": "5b8b8c6acdfaa480ca0a6342f03f9755003c035d01d91eb0433c6ce7ff59bc9f"
+    },
+    "fw/destek.en.txt": {
+      "kaynak": "site/fatih-wars/legal_destek_en.txt",
+      "sha256": "5ccc36c4c7d33136b74522dd915f1c7efeb3fc9cea7a23075f9200b8ff6b88cb"
+    },
+    "fw/hesap-silme.tr.html": {
+      "kaynak": "site/fatih-wars/hesap-silme.tr.html",
+      "sha256": "1b2616e9c08fdf5d18b7923f1b411582a64d68bf61682a31ac859fdd70d8e0f2"
+    },
+    "fw/hesap-silme.en.html": {
+      "kaynak": "site/fatih-wars/hesap-silme.en.html",
+      "sha256": "b9e7ab2ac7320ba371492e518497301008f784bd5013a4e91deaaaace8d1c5bb"
+    },
+    "bs/gizlilik.tr.html": {
+      "kaynak": "site/banners-and-sails/tr/gizlilik/index.html",
+      "sha256": "3ee36a2ef5d7597cc50a129f84bfc6478dcad233b44b45443ad4596806e0db76"
+    },
+    "bs/gizlilik.en.html": {
+      "kaynak": "site/banners-and-sails/en/privacy/index.html",
+      "sha256": "00ee9be269496e8f532daab5d7036087192ff8d059f7197603948611b85e6ede"
+    },
+    "bs/kosullar.tr.html": {
+      "kaynak": "site/banners-and-sails/tr/kullanim-sartlari/index.html",
+      "sha256": "cb4375e8dce97431d0d97dc949028061b8a26b74ad3951b1a670474da9726ba1"
+    },
+    "bs/kosullar.en.html": {
+      "kaynak": "site/banners-and-sails/en/terms/index.html",
+      "sha256": "65819c19a2dec2a02d98065f1750d175fbb656a5e356e4eab7ca14d259a91c04"
+    },
+    "bs/destek.tr.html": {
+      "kaynak": "site/banners-and-sails/tr/destek/index.html",
+      "sha256": "84531f216938eeab1e9501d505cd586c2bc3c27316591f21a2b13b3dd244db48"
+    },
+    "bs/destek.en.html": {
+      "kaynak": "site/banners-and-sails/en/support/index.html",
+      "sha256": "8a5269077294d172007b9ddf71b4f84ffb58d2576f325a1a7c3675f4a2eec88c"
+    },
+    "bs/hesap-silme.tr.html": {
+      "kaynak": "site/banners-and-sails/tr/hesap-silme/index.html",
+      "sha256": "abd9bd5948cb20941d0f160612625a342d8f551a478eb38900932f50d3d2f61a"
+    },
+    "bs/hesap-silme.en.html": {
+      "kaynak": "site/banners-and-sails/en/delete-account/index.html",
+      "sha256": "10b65b52a9dae64ac92b6408a8d5b327b113e36cdeca9c987c289a406d6a6076"
+    }
+  }
+}

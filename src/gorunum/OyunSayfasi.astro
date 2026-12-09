@@ -1,0 +1,145 @@
+---
+// Oyun sayfası şablonu (brief §4.2): kahraman · nasıl oynanır · öne çıkanlar · oyun hakkında (≥400 kelime) ·
+// ekran görüntüleri · oyun bilgileri · SSS · destek ve yasal · diğer oyunumuz.
+import { Picture, getImage } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Temel from '../duzen/Temel.astro';
+import Buton from '../bilesenler/Buton.astro';
+import AppStoreRozeti from '../bilesenler/AppStoreRozeti.astro';
+import OyunLogosu from '../bilesenler/OyunLogosu.astro';
+import EkranGoruntuleri from '../bilesenler/EkranGoruntuleri.astro';
+import DestekKartlari from '../bilesenler/DestekKartlari.astro';
+import Ikon from '../bilesenler/Ikon.astro';
+import { ALAN, EPOSTA, OYUN_AD, yol, type Dil, type Rota } from '../rotalar';
+import { videoOyun, sssSayfasi } from '../lib/sema';
+import { t } from '../i18n';
+interface Props { rota: Rota; dil: Dil; }
+const { rota, dil } = Astro.props;
+const m = t(dil);
+const hepsi = await getCollection('oyunlar', (o) => o.data.dil === dil && o.data.vitrinde);
+const oyun = hepsi.find((o) => o.data.kimlik === rota.oyun)!;
+const diger = hepsi.find((o) => o.data.kimlik !== rota.oyun)!;
+const d = oyun.data;
+const { Content } = await render(oyun);
+const url = ALAN + rota.yol[dil];
+const ogYol = `/og/${rota.oyun === 'wos' ? 'war-of-sultan' : 'banners-and-sails'}.jpg`;
+// WoS OG görselinde 3B ana logo var (scripts/varlik_hazirla.mjs); B&S OG'si logosuz akın karesi (kart alt metni uyar).
+const ogAlt = rota.oyun === 'wos'
+  ? (dil === 'tr' ? 'War of Sultan logosu; arkada nehir, köprü ve kuleleriyle savaş alanı, suda bir mavna' : 'War of Sultan logo over the battlefield with its river, bridge and towers, and a barge on the water')
+  : d.kartAlt;
+
+const KAHRAMAN_W = [480, 800, 1200];
+const KAHRAMAN_SIZES = '(max-width: 900px) calc(100vw - 32px), 680px';
+const lcp = d.ekranlar[0];
+const onYukleme = await getImage({ src: lcp.dosya, format: 'avif', widths: KAHRAMAN_W });
+
+const ekSema = [
+  videoOyun({ ad: d.ad, aciklama: rota.aciklama[dil], url, gorsel: ALAN + ogYol, tur: d.genre, dil, cikis: d.cikis, yas: d.yas, appStoreUrl: d.appStoreUrl }),
+  sssSayfasi(d.sss),
+];
+const kimlikOnek = rota.oyun!;
+---
+<Temel dil={dil} rota={rota} appId={d.appStoreId} og={{ yol: ogYol, alt: ogAlt }} ekSema={ekSema} onYukle={{ srcset: onYukleme.srcSet.attribute, sizes: KAHRAMAN_SIZES, type: 'image/avif' }}>
+  <section class="ic oyun-kahraman" aria-labelledby={`${kimlikOnek}-h1`}>
+    <div>
+      <div class="oyun-logo-buyuk"><OyunLogosu oyun={rota.oyun!} dil={dil} sinif="oyun-logo-gorsel" genislik={360} oncelik /></div>
+      <h1 id={`${kimlikOnek}-h1`}>{d.h1}</h1>
+      <p class="giris">{d.giris}</p>
+      <div class="btn-grup">
+        <AppStoreRozeti dil={dil} url={d.appStoreUrl} oyun={d.ad} />
+        <Buton href="#ekranlar" tur="ikincil">{m.ekranlar}</Buton>
+      </div>
+      <p class="meta">{m.meta(d.yas)}</p>
+    </div>
+    <figure>
+      <Picture src={lcp.dosya} alt={lcp.alt} formats={['avif', 'webp']} fallbackFormat="webp" widths={KAHRAMAN_W} sizes={KAHRAMAN_SIZES} loading="eager" fetchpriority="high" decoding="async" />
+    </figure>
+  </section>
+
+  <section class="bolum" aria-labelledby={`${kimlikOnek}-nasil`}>
+    <div class="ic">
+      <div class="bolum-baslik"><h2 id={`${kimlikOnek}-nasil`}>{m.nasilOynanir}</h2></div>
+      <ol class="adimlar">{d.adimlar.map((a) => <li><h3>{a.baslik}</h3><p>{a.metin}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="bolum" aria-labelledby={`${kimlikOnek}-one`}>
+    <div class="ic">
+      <div class="bolum-baslik"><h2 id={`${kimlikOnek}-one`}>{m.oneCikanlar}</h2></div>
+      {d.oneCikanlar.map((o) => (
+        <article class="one-cikan">
+          <figure><Picture src={o.gorsel} alt={o.alt} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 800, 1200]} sizes="(max-width: 900px) calc(100vw - 32px), 680px" loading="lazy" decoding="async" /></figure>
+          <div><h3>{o.baslik}</h3><p>{o.metin}</p></div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="bolum" aria-labelledby={`${kimlikOnek}-hakkinda`}>
+    <div class="ic uzun-metin">
+      <h2 id={`${kimlikOnek}-hakkinda`}>{m.oyunHakkinda}</h2>
+      <Content />
+    </div>
+  </section>
+
+  <section class="bolum" id="ekranlar" aria-labelledby={`${kimlikOnek}-ekranlar`}>
+    <div class="ic">
+      <div class="bolum-baslik"><h2 id={`${kimlikOnek}-ekranlar`}>{m.ekranlar}</h2></div>
+      <EkranGoruntuleri ekranlar={d.ekranlar} oyun={d.ad} dil={dil} />
+    </div>
+  </section>
+
+  <section class="bolum" aria-labelledby={`${kimlikOnek}-bilgi`}>
+    <div class="ic">
+      <h2 id={`${kimlikOnek}-bilgi`}>{m.oyunBilgileri}</h2>
+      <table class="bilgi-tablosu">
+        <tbody>
+          <tr><th scope="row">{m.tablo.tur}</th><td>{d.tur}</td></tr>
+          <tr><th scope="row">{m.tablo.platform}</th><td>iOS</td></tr>
+          <tr><th scope="row">{m.tablo.fiyat}</th><td>{m.fiyat}</td></tr>
+          <tr><th scope="row">{m.tablo.yas}</th><td>{d.yas}</td></tr>
+          <tr><th scope="row">{m.tablo.cikis}</th><td><time datetime={d.cikis}>{d.cikisMetin}</time></td></tr>
+          <tr><th scope="row">{m.tablo.gelistirici}</th><td>Sultan Siege Studio</td></tr>
+          <tr><th scope="row">{m.tablo.baglanti}</th><td>{d.baglanti}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="bolum" aria-labelledby={`${kimlikOnek}-sss`}>
+    <div class="ic">
+      <h2 id={`${kimlikOnek}-sss`}>{m.sss}</h2>
+      <div class="sss">
+        {d.sss.map((s) => (
+          <details>
+            <summary><span>{s.soru}</span><Ikon ad="asagi" /></summary>
+            <div><p>{s.cevap}</p></div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bolum" aria-labelledby={`${kimlikOnek}-destek`}>
+    <div class="ic">
+      <h2 id={`${kimlikOnek}-destek`}>{m.destekVeYasal}</h2>
+      <DestekKartlari oyun={rota.oyun!} dil={dil} />
+      <p>{m.epostaSatir} <a href={`mailto:${EPOSTA}`}>{EPOSTA}</a></p>
+    </div>
+  </section>
+
+  <section class="bolum" aria-labelledby={`${kimlikOnek}-diger`}>
+    <div class="ic">
+      <h2 id={`${kimlikOnek}-diger`}>{m.digerOyun}</h2>
+      <div class="capraz">
+        <Picture src={diger.data.kartGorsel} alt={diger.data.kartAlt} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 800]} sizes="(max-width: 760px) calc(100vw - 32px), 480px" loading="lazy" decoding="async" />
+        <div>
+          <span class="etiket-pill">{diger.data.tur}</span>
+          <h3>{OYUN_AD[diger.data.kimlik]}{diger.data.altAd && dil === 'tr' && ` · ${diger.data.altAd}`}</h3>
+          <p>{diger.data.kartAciklama}</p>
+          <Buton href={yol(diger.data.kimlik, dil)} tur="ikincil" ek={diger.data.ad}>{m.oyunuIncele}</Buton>
+        </div>
+      </div>
+    </div>
+  </section>
+</Temel>

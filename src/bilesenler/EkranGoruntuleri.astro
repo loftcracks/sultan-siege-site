@@ -1,0 +1,18 @@
+---
+// Yatay ekran görüntüsü galerisi: CSS scroll-snap, JS yok. Kaydırma yalnız galeri kapsayıcısında (sayfa taşmaz).
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { Dil } from '../rotalar';
+import { t } from '../i18n';
+interface Props { ekranlar: { dosya: ImageMetadata; alt: string }[]; oyun: string; dil: Dil; }
+const { ekranlar, oyun, dil } = Astro.props;
+---
+<ul class="galeri" tabindex="0" aria-label={t(dil).galeriEtiket(oyun)}>
+  {ekranlar.map((e) => (
+    <li>
+      <figure>
+        <Picture src={e.dosya} alt={e.alt} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 800, 1280]} sizes="(max-width: 760px) 85vw, 640px" loading="lazy" decoding="async" />
+      </figure>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,48 @@
+---
+// <head> SEO etiketleri: title, description, canonical, hreflang (tr/en/x-default, karşılıklı), robots, OG, Twitter,
+// Smart App Banner (yalnız oyun sayfaları). Değerler rota tablosundan gelir.
+import { ALAN, type Dil, type Rota } from '../rotalar';
+interface Props {
+  rota?: Rota;
+  dil: Dil;
+  baslik: string;
+  aciklama: string;
+  og: { yol: string; alt: string };
+  appId?: string;
+  noindex?: boolean;
+}
+const { rota, dil, baslik, aciklama, og, appId, noindex } = Astro.props;
+const indeksYok = noindex || (rota && !rota.indeks);
+const url = rota ? ALAN + rota.yol[dil] : undefined;
+const LOCALE = { tr: 'tr_TR', en: 'en_US' } as const;
+const diger: Dil = dil === 'tr' ? 'en' : 'tr';
+---
+<title>{baslik}</title>
+<meta name="description" content={aciklama} />
+{indeksYok && <meta name="robots" content="noindex, follow" />}
+{url && <link rel="canonical" href={url} />}
+{rota && (
+  <>
+    <link rel="alternate" hreflang="tr" href={ALAN + rota.yol.tr} />
+    <link rel="alternate" hreflang="en" href={ALAN + rota.yol.en} />
+    <link rel="alternate" hreflang="x-default" href={ALAN + rota.yol.tr} />
+  </>
+)}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Sultan Siege Studio" />
+<meta property="og:title" content={baslik} />
+<meta property="og:description" content={aciklama} />
+{url && <meta property="og:url" content={url} />}
+<meta property="og:locale" content={LOCALE[dil]} />
+<meta property="og:locale:alternate" content={LOCALE[diger]} />
+<meta property="og:image" content={ALAN + og.yol} />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={og.alt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={baslik} />
+<meta name="twitter:description" content={aciklama} />
+<meta name="twitter:image" content={ALAN + og.yol} />
+<meta name="twitter:image:alt" content={og.alt} />
+{appId && <meta name="apple-itunes-app" content={`app-id=${appId}`} />}

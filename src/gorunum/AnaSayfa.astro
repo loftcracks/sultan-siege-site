@@ -1,0 +1,111 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Temel from '../duzen/Temel.astro';
+import Buton from '../bilesenler/Buton.astro';
+import OyunKarti from '../bilesenler/OyunKarti.astro';
+import Ikon from '../bilesenler/Ikon.astro';
+import kahraman from '../gorsel/kahraman.webp';
+import { EPOSTA, yol, type Dil, type Rota } from '../rotalar';
+import { t } from '../i18n';
+interface Props { rota: Rota; dil: Dil; }
+const { rota, dil } = Astro.props;
+const m = t(dil);
+const oyunlar = (await getCollection('oyunlar', (o) => o.data.dil === dil && o.data.vitrinde)).sort((a, b) => a.data.sira - b.data.sira);
+
+// LCP görseli: Picture'ın AVIF kaynağıyla aynı dönüşüm -> önyükleme bağlantısı aynı dosyaları ister.
+const KAHRAMAN_GENISLIK = [480, 768, 1200, 1600, 2400];
+const KAHRAMAN_SIZES = '100vw';
+const onYukleme = await getImage({ src: kahraman, format: 'avif', widths: KAHRAMAN_GENISLIK });
+const onYukle = { srcset: onYukleme.srcSet.attribute, sizes: KAHRAMAN_SIZES, type: 'image/avif' };
+
+const ICERIK = {
+  tr: {
+    h1: 'Tarihten ilham alan mobil strateji oyunları',
+    giris: 'Sultan Siege Studio, kuşatmayı, denizi ve komutayı oyun kuralına dönüştüren iOS strateji oyunları yapar.',
+    gor: 'Oyunları gör', tani: 'Stüdyoyu tanı',
+    kahramanAlt: 'Solda War of Sultan savaş alanı: nehir, köprü ve kuleler; sağda Banners & Sails limanı: yelkenli savaş gemileri ve kıyı binaları',
+    oyunlarimiz: 'Oyunlarımız',
+    oyunlarAlt: 'İki oyun, iki ayrı strateji: biri üç dakikalık bir düello, diğeri kıyıda büyüyen bir liman şehri.',
+    nasil: 'Nasıl oyun yapıyoruz',
+    ilkeler: [
+      { ikon: 'kale', baslik: 'Tarih, kural olur', metin: 'Dönemin silahları ve mimarisi oyun mekaniğine dönüşür.' },
+      { ikon: 'telefon', baslik: 'Dokunmatik için tasarlanır', metin: 'Kısa oturumlar ve dokunmatik ekran için tasarlanmış kontroller.' },
+      { ikon: 'goz', baslik: 'Okunur ekran', metin: 'Her birim ve kule bir bakışta seçilir.' },
+    ],
+    basinBaslik: 'Basın ve iletişim', basinMetin: 'Basın kiti, logolar ve ekran görüntüleri tek sayfada.',
+  },
+  en: {
+    h1: 'Mobile strategy games inspired by history',
+    giris: 'Sultan Siege Studio makes iOS strategy games that turn sieges, sea power and command into game rules.',
+    gor: 'See the games', tani: 'Meet the studio',
+    kahramanAlt: 'Left, the War of Sultan battlefield with a river, a bridge and towers; right, a Banners & Sails harbor with sailing warships and shore buildings',
+    oyunlarimiz: 'Our games',
+    oyunlarAlt: 'Two games, two kinds of strategy: a three-minute duel and a harbor city that grows along the shore.',
+    nasil: 'How we make games',
+    ilkeler: [
+      { ikon: 'kale', baslik: 'History becomes rules', metin: 'The weapons and architecture of an era turn into game mechanics.' },
+      { ikon: 'telefon', baslik: 'Designed for touch', metin: 'Short sessions and controls built for a touch screen.' },
+      { ikon: 'goz', baslik: 'A screen you can read', metin: 'Every unit and tower stands out at a glance.' },
+    ],
+    basinBaslik: 'Press and contact', basinMetin: 'Press kit, logos and screenshots on one page.',
+  },
+}[dil];
+---
+<Temel dil={dil} rota={rota} davet onYukle={onYukle}>
+  <section class="kahraman" aria-labelledby="kahraman-baslik">
+    <div class="kahraman-gorsel">
+      <Picture src={kahraman} alt={ICERIK.kahramanAlt} formats={['avif', 'webp']} fallbackFormat="webp" widths={KAHRAMAN_GENISLIK} sizes={KAHRAMAN_SIZES} loading="eager" fetchpriority="high" decoding="async" />
+    </div>
+    <div class="kahraman-metin">
+      <div class="ic">
+        <h1 id="kahraman-baslik">{ICERIK.h1}</h1>
+        <p class="giris">{ICERIK.giris}</p>
+        <div class="btn-grup">
+          <Buton href="#oyunlar" tur="birincil" ikon="asagi">{ICERIK.gor}</Buton>
+          <Buton href={yol('hakkimizda', dil)} tur="ikincil">{ICERIK.tani}</Buton>
+        </div>
+        <div class="davet" id="davet" hidden>
+          <p>{m.davetKod} <strong id="davet-kod"></strong></p>
+          <p class="davet-yol">{m.davetYol}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bolum" id="oyunlar" aria-labelledby="oyunlar-baslik">
+    <div class="ic">
+      <div class="bolum-baslik">
+        <h2 id="oyunlar-baslik">{ICERIK.oyunlarimiz}</h2>
+        <p>{ICERIK.oyunlarAlt}</p>
+      </div>
+      <div class="oyun-kartlari">
+        {oyunlar.map((o) => <OyunKarti oyun={o} dil={dil} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="bolum" aria-labelledby="nasil-baslik">
+    <div class="ic">
+      <div class="bolum-baslik"><h2 id="nasil-baslik">{ICERIK.nasil}</h2></div>
+      <ul class="ilkeler">
+        {ICERIK.ilkeler.map((i) => <li><Ikon ad={i.ikon as any} /><h3>{i.baslik}</h3><p>{i.metin}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bolum" aria-labelledby="basin-baslik">
+    <div class="ic">
+      <div class="bant">
+        <div>
+          <h2 id="basin-baslik">{ICERIK.basinBaslik}</h2>
+          <p>{ICERIK.basinMetin}</p>
+        </div>
+        <div class="btn-grup">
+          <Buton href={yol('basin', dil)} tur="ikincil" ikon="gazete">{m.basinKiti}</Buton>
+          <a class="eposta" href={`mailto:${EPOSTA}`}>{EPOSTA}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Temel>
