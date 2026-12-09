@@ -1,0 +1,15 @@
+---
+// Buton sistemi (brief §6): birincil | ikincil | ucuncul. Gezinme her zaman <a href>. Görünmez ek metin isteğe bağlı.
+import Ikon from './Ikon.astro';
+interface Props {
+  href: string;
+  tur?: 'birincil' | 'ikincil' | 'ucuncul';
+  ikon?: Parameters<typeof Ikon>[0]['ad'];
+  ek?: string;
+  tam?: boolean;
+  indir?: boolean;
+}
+const { href, tur = 'birincil', ikon, ek, tam = false, indir = false } = Astro.props;
+const sinif = tur === 'ucuncul' ? 'btn-ucuncul' : `btn btn-${tur}${tam ? ' btn-tam' : ''}`;
+---
+<a class={sinif} href={href} download={indir ? '' : undefined}><slot />{ek && <span class="gorunmez"> {ek}</span>}{ikon && <Ikon ad={ikon} />}</a>

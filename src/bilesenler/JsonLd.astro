@@ -1,0 +1,7 @@
+---
+// schema.org JSON-LD. Veri JSON.stringify ile basılır; "<" kaçışlanır (</script> kapanışı oluşamaz).
+// type="application/ld+json" çalıştırılabilir betik değildir; CSP default-src 'self' altında sorun çıkarmaz.
+interface Props { veri: Record<string, unknown>; }
+const metin = JSON.stringify(Astro.props.veri).replace(/</g, '\\u003c');
+---
+<script type="application/ld+json" is:inline set:html={metin} />

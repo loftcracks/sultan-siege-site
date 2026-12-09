@@ -1,0 +1,31 @@
+{
+  "name": "sultan-siege-studio-site",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Sultan Siege Studio — sultansiege.site (Astro, statik)",
+  "scripts": {
+    "varlik": "node scripts/varlik_hazirla.mjs",
+    "yasal": "node scripts/yasal_esitle.mjs",
+    "dev": "astro dev",
+    "build": "node scripts/varlik_hazirla.mjs && astro build",
+    "preview": "node scripts/sunucu.mjs",
+    "kapi": "node kapi/kos.mjs",
+    "kapi:kor": "node kapi/kor_nokta.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "astro": "^7.4.14",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "lighthouse": "^13.7.0",
+    "node-html-parser": "^9.0.16",
+    "playwright": "^1.65.2"
+  }
+}

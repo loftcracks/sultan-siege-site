@@ -1,0 +1,16 @@
+---
+import { kirintilar, type Dil, type Rota } from '../rotalar';
+import { t } from '../i18n';
+interface Props { rota: Rota; dil: Dil; }
+const { rota, dil } = Astro.props;
+const liste = kirintilar(rota, dil);
+---
+{liste.length > 0 && (
+  <nav class="kirinti ic" aria-label={t(dil).kirinti}>
+    <ol>
+      {liste.map((k, i) => i === liste.length - 1
+        ? <li><span aria-current="page">{k.ad}</span></li>
+        : <li><a href={k.yol}>{k.ad}</a></li>)}
+    </ol>
+  </nav>
+)}

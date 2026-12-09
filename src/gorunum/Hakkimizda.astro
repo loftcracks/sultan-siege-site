@@ -1,0 +1,71 @@
+---
+import { getCollection } from 'astro:content';
+import Temel from '../duzen/Temel.astro';
+import Buton from '../bilesenler/Buton.astro';
+import OyunKarti from '../bilesenler/OyunKarti.astro';
+import { EPOSTA, yol, type Dil, type Rota } from '../rotalar';
+interface Props { rota: Rota; dil: Dil; }
+const { rota, dil } = Astro.props;
+const oyunlar = (await getCollection('oyunlar', (o) => o.data.dil === dil && o.data.vitrinde)).sort((a, b) => a.data.sira - b.data.sira);
+const I = {
+  tr: {
+    h1: 'Sultan Siege Studio hakkında',
+    giris: 'Tarihten ilham alan mobil strateji oyunları yapan, Türkiye merkezli bağımsız bir oyun stüdyosu.',
+    kimB: 'Kimiz',
+    kim: "Sultan Siege Studio, Türkiye'den iOS için strateji oyunları geliştiren bağımsız bir stüdyo. Oyunlarımız App Store'da yayımlanır; ikisi de ücretsiz indirilir ve isteğe bağlı uygulama içi satın almalar içerir. Bu site, oyunlarımızı tanıtmak ve oyuncularımızın destek ile yasal sayfalara tek yerden ulaşması için var.",
+    neB: 'Ne yapıyoruz',
+    yaklasimB: 'Yaklaşımımız',
+    yaklasim: [
+      'Tarihi bir anlatı olarak değil, kural olarak kullanırız. War of Sultan\'da nehir ve köprüler savaşın nereden geçeceğini belirler; mavna suyu, süvari açık alanı kullanır. Banners & Sails\'de her şehir bir boğaz kıyısındadır ve bu yüzden hem kara surları hem liman savunması gerekir. Dönemin silahları ve mimarisi, oyuncunun verdiği kararların zeminini oluşturur.',
+      'Oyunlarımızı telefon için tasarlarız. Bir War of Sultan maçı üç dakika sürer; bir Banners & Sails akını birkaç dakikada sonuçlanır. Kontroller dokunmatik ekran için düşünülür: bir askere dokunmak onu yönetmeye, bir düşmana dokunmak onu hedef almaya yeter.',
+      'Ekranın bir bakışta okunmasını önemseriz. Kuleler, birlikler ve binalar renkleri ve biçimleriyle birbirinden ayrılır; arayüz yalnız gereken bilgiyi gösterir. Oyuncu ne olduğunu anlamak için değil, ne yapacağına karar vermek için düşünmeli.',
+    ],
+    kisacaB: 'Kısaca',
+    kisaca: "Sultan Siege Studio, Türkiye'de iOS strateji oyunları geliştiren bağımsız bir oyun stüdyosudur. Oyunları: War of Sultan (gerçek zamanlı kart düellosu, 2026) ve Banners & Sails (şehir kurma ve akın, 2026). İki oyun da App Store'dan ücretsiz indirilir ve isteğe bağlı uygulama içi satın almalar içerir. İletişim adresi destek@sultansiege.site.",
+    iletisim: 'İletişime geç',
+  },
+  en: {
+    h1: 'About Sultan Siege Studio',
+    giris: 'An independent game studio based in Türkiye, making mobile strategy games inspired by history.',
+    kimB: 'Who we are',
+    kim: 'Sultan Siege Studio is an independent studio in Türkiye that makes strategy games for iOS. Our games are published on the App Store; both are free to download and offer optional in-app purchases. This site introduces the games and gives players one place to find support and legal pages.',
+    neB: 'What we make',
+    yaklasimB: 'How we work',
+    yaklasim: [
+      'We use history as rules rather than as a story. In War of Sultan, the river and its bridges decide where the fighting happens; the barge uses the water, cavalry uses open ground. In Banners & Sails, every city sits on a strait, so it needs both land walls and a harbor defense. The weapons and architecture of an era become the ground the player\'s decisions stand on.',
+      'We design for the phone. A War of Sultan match lasts three minutes, and a Banners & Sails raid is over in a few. Controls are built for a touch screen: tapping a soldier is enough to lead it, and tapping an enemy is enough to target it.',
+      'We want the screen to read at a glance. Towers, troops and buildings stand apart by color and shape, and the interface shows only what is needed. Players should spend their thinking on what to do next, not on working out what is happening.',
+    ],
+    kisacaB: 'In short',
+    kisaca: 'Sultan Siege Studio is an independent game studio in Türkiye that develops strategy games for iOS. Its games are War of Sultan (real-time card duel, 2026) and Banners & Sails (city building and raids, 2026). Both are free to download on the App Store and offer optional in-app purchases. Contact: destek@sultansiege.site.',
+    iletisim: 'Get in touch',
+  },
+}[dil];
+---
+<Temel dil={dil} rota={rota}>
+  <div class="ic">
+    <div class="sayfa-bas">
+      <h1>{I.h1}</h1>
+      <p class="giris">{I.giris}</p>
+    </div>
+    <section class="duz-metin" aria-labelledby="kim"><h2 id="kim">{I.kimB}</h2><p>{I.kim}</p></section>
+  </div>
+  <section class="bolum" aria-labelledby="ne">
+    <div class="ic">
+      <h2 id="ne">{I.neB}</h2>
+      <div class="oyun-kartlari">{oyunlar.map((o) => <OyunKarti oyun={o} dil={dil} />)}</div>
+    </div>
+  </section>
+  <section class="bolum" aria-labelledby="yaklasim">
+    <div class="ic duz-metin">
+      <h2 id="yaklasim">{I.yaklasimB}</h2>
+      {I.yaklasim.map((p) => <p>{p}</p>)}
+      <h2 id="kisaca">{I.kisacaB}</h2>
+      <p class="kisaca">{I.kisaca}</p>
+      <div class="btn-grup">
+        <Buton href={yol('iletisim', dil)} tur="birincil" ikon="ok">{I.iletisim}</Buton>
+        <a class="btn-ucuncul" href={`mailto:${EPOSTA}`}>{EPOSTA}</a>
+      </div>
+    </div>
+  </section>
+</Temel>

@@ -1,0 +1,46 @@
+---
+// Alt bilgi: Oyunlar · Destek · Stüdyo + künye (yalnız "Sultan Siege Studio · Türkiye · e-posta"; kişi adı YOK)
+// + © derleme yılı. Mobilde grup başlığı + tam genişlik 48 px satır + chevron (Yön A düzeni). Sosyal medya YOK.
+import Ikon from './Ikon.astro';
+import { EPOSTA, yol, yasalKimlik, type Dil } from '../rotalar';
+import { t, YIL } from '../i18n';
+interface Props { dil: Dil; }
+const { dil } = Astro.props;
+const m = t(dil);
+const gruplar = [
+  { baslik: m.altOyunlar, ogeler: [{ ad: 'War of Sultan', href: yol('wos', dil) }, { ad: 'Banners & Sails', href: yol('bs', dil) }] },
+  {
+    baslik: m.altDestek,
+    ogeler: [
+      { ad: m.wosDestek, href: yol(yasalKimlik('wos', 'destek'), dil) },
+      { ad: m.bsDestek, href: yol(yasalKimlik('bs', 'destek'), dil) },
+      { ad: m.fwDestek, href: yol('fw', dil) },
+      { ad: m.iletisim, href: yol('iletisim', dil) },
+    ],
+  },
+  { baslik: m.altStudyo, ogeler: [{ ad: m.hakkimizda, href: yol('hakkimizda', dil) }, { ad: m.basinKiti, href: yol('basin', dil) }, { ad: m.yasal, href: yol('kunye', dil) }] },
+];
+const tanim = dil === 'tr'
+  ? 'Tarihten ilham alan mobil strateji oyunları.'
+  : 'Mobile strategy games inspired by history.';
+---
+<footer class="alt">
+  <div class="ic">
+    <div class="alt-izgara">
+      <div class="alt-marka">
+        <strong>Sultan Siege Studio</strong>
+        <p>{tanim}</p>
+      </div>
+      {gruplar.map((g) => (
+        <nav aria-label={g.baslik}>
+          <h2>{g.baslik}</h2>
+          <ul>{g.ogeler.map((o) => <li><a href={o.href}>{o.ad}<Ikon ad="sag" /></a></li>)}</ul>
+        </nav>
+      ))}
+    </div>
+    <div class="alt-kunye">
+      <p>Sultan Siege Studio <span aria-hidden="true">·</span> {m.ulke} <span aria-hidden="true">·</span> <a href={`mailto:${EPOSTA}`}>{EPOSTA}</a></p>
+      <p>© {YIL} Sultan Siege Studio</p>
+    </div>
+  </div>
+</footer>

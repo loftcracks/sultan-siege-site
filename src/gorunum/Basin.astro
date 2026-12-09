@@ -1,0 +1,115 @@
+---
+// Basın kiti: stüdyo kısa bilgisi (50 + 100 kelime), oyun başına bilgi kutusu + açıklamalar + indirilebilir öğeler
+// (dosya boyutu yazılı), stüdyo logosu, kullanım notu, basın iletişimi. Dosyalar public/basin/ (tam çözünürlük).
+import { getCollection } from 'astro:content';
+import Temel from '../duzen/Temel.astro';
+import OyunLogosu from '../bilesenler/OyunLogosu.astro';
+import AppStoreRozeti from '../bilesenler/AppStoreRozeti.astro';
+import Ikon from '../bilesenler/Ikon.astro';
+import { boyutMetni } from '../lib/surum';
+import { EPOSTA, type Dil, type Rota } from '../rotalar';
+import { t } from '../i18n';
+interface Props { rota: Rota; dil: Dil; }
+const { rota, dil } = Astro.props;
+const m = t(dil);
+const oyunlar = (await getCollection('oyunlar', (o) => o.data.dil === dil && o.data.vitrinde)).sort((a, b) => a.data.sira - b.data.sira);
+const I = {
+  tr: {
+    h1: 'Basın kiti',
+    giris: 'Sultan Siege Studio ve oyunları hakkında yazmak için gereken bilgiler, logolar ve ekran görüntüleri.',
+    studyoB: 'Stüdyo hakkında', k50: 'Kısa (50 kelime)', k100: 'Uzun (100 kelime)',
+    s50: "Sultan Siege Studio, Türkiye'de iOS için strateji oyunları geliştiren bağımsız bir oyun stüdyosu. Oyunları tarihten ilham alır ve dönemin silahlarını, kuşatmalarını ve deniz gücünü oyun kuralına çevirir. Stüdyonun App Store'daki oyunları War of Sultan ve Banners & Sails; ikisi de ücretsiz indirilir.",
+    s100: "Sultan Siege Studio, Türkiye'de iOS için strateji oyunları geliştiren bağımsız bir oyun stüdyosudur. Stüdyo, tarihi bir anlatı olarak değil kural olarak kullanır: nehirler, köprüler, surlar ve limanlar oyuncunun kararlarını biçimlendirir. War of Sultan, oyuncunun kartlarla indirdiği birliklerden birini bizzat yönettiği gerçek zamanlı bir kart düellosudur. Banners & Sails ise boğaz kıyısında bir liman şehri kurup karadan ve denizden akın edilen bir şehir kurma oyunudur. İki oyun da 2026'da App Store'da yayımlandı, ücretsiz indirilir ve isteğe bağlı uygulama içi satın almalar içerir. Basın iletişimi: destek@sultansiege.site.",
+    bilgi: { ad: 'Ad', tur: 'Tür', platform: 'Platform', cikis: 'Çıkış tarihi', fiyat: 'Fiyat modeli', yas: 'Yaş sınırı', magaza: 'App Store' },
+    indirB: 'İndirilebilir öğeler',
+    logoB: 'Stüdyo logosu',
+    notB: 'Kullanım notu',
+    not: 'Logoları ve ikonları olduğu gibi kullan: renklerini, oranlarını ve biçimlerini değiştirme, üzerine efekt ekleme. Ekran görüntüleri oyundan alınmıştır; kırpabilir ve küçültebilirsin, içeriğini değiştirme. App Store rozeti için Apple\'ın kendi kurallarına uy.',
+    iletisimB: 'Basın iletişimi', iletisim: 'Röportaj, inceleme kopyası ya da ek görsel için:',
+    dosya: { logoKare: 'Oyun logosu, kare 1024 px (JPG)', logo: 'Oyun logosu (PNG, saydam)', ikon: 'Uygulama ikonu 1024 px (PNG)', anahtar: 'Anahtar görsel 1920×1080 (PNG)', ekran: (n: number) => `Ekran görüntüsü ${n} — 2868×1320 (JPG)`, studyoIkon: 'Stüdyo ikonu 1024 px (PNG)' },
+  },
+  en: {
+    h1: 'Press kit',
+    giris: 'Facts, logos and screenshots for writing about Sultan Siege Studio and its games.',
+    studyoB: 'About the studio', k50: 'Short (50 words)', k100: 'Long (100 words)',
+    s50: 'Sultan Siege Studio is an independent game studio in Türkiye that makes strategy games for iOS. Its games draw on history and turn the weapons, sieges and sea power of past eras into game rules. The studio\'s games on the App Store are War of Sultan and Banners & Sails, both free to download.',
+    s100: 'Sultan Siege Studio is an independent game studio in Türkiye that develops strategy games for iOS. The studio treats history as rules rather than as a story: rivers, bridges, walls and harbors shape the decisions players make. War of Sultan is a real-time card duel in which the player takes personal command of one of the troops they deploy with cards. Banners & Sails is a city builder where players grow a harbor city on a strait and raid rivals by land and sea. Both games launched on the App Store in 2026, are free to download and offer optional in-app purchases. Press contact: destek@sultansiege.site.',
+    bilgi: { ad: 'Name', tur: 'Genre', platform: 'Platform', cikis: 'Release date', fiyat: 'Business model', yas: 'Age rating', magaza: 'App Store' },
+    indirB: 'Downloads',
+    logoB: 'Studio logo',
+    notB: 'Usage',
+    not: 'Use logos and icons as they are: do not change their colors, proportions or shapes, and do not add effects. Screenshots are taken from the games; you may crop and resize them but not alter their content. Follow Apple\'s own guidelines for the App Store badge.',
+    iletisimB: 'Press contact', iletisim: 'For interviews, review copies or additional images:',
+    dosya: { logoKare: 'Game logo, square 1024 px (JPG)', logo: 'Game logo (PNG, transparent)', ikon: 'App icon 1024 px (PNG)', anahtar: 'Key art 1920×1080 (PNG)', ekran: (n: number) => `Screenshot ${n} — 2868×1320 (JPG)`, studyoIkon: 'Studio icon 1024 px (PNG)' },
+  },
+}[dil];
+
+const DOSYALAR = {
+  wos: [
+    { ad: I.dosya.logo, yol: '/basin/war-of-sultan-logo-2048.png' },
+    { ad: I.dosya.ikon, yol: '/basin/war-of-sultan-ikon-1024.png' },
+    { ad: I.dosya.anahtar, yol: '/basin/war-of-sultan-anahtar-gorsel-1920x1080.png' },
+    ...[1, 2, 3, 4].map((n) => ({ ad: I.dosya.ekran(n), yol: `/basin/war-of-sultan-ekran-${n}.jpg` })),
+  ],
+  bs: [
+    { ad: I.dosya.logoKare, yol: '/basin/banners-and-sails-logo-1024.jpg' },
+    { ad: I.dosya.ikon, yol: '/basin/banners-and-sails-ikon-1024.png' },
+    ...[1, 2, 3, 4].map((n) => ({ ad: I.dosya.ekran(n), yol: `/basin/banners-and-sails-ekran-${n}.jpg` })),
+  ],
+} as const;
+---
+<Temel dil={dil} rota={rota}>
+  <div class="ic">
+    <div class="sayfa-bas">
+      <h1>{I.h1}</h1>
+      <p class="giris">{I.giris}</p>
+    </div>
+    <section class="duz-metin" aria-labelledby="studyo">
+      <h2 id="studyo">{I.studyoB}</h2>
+      <div class="kopyala-blok"><h3>{I.k50}</h3><p>{I.s50}</p></div>
+      <div class="kopyala-blok"><h3>{I.k100}</h3><p>{I.s100}</p></div>
+    </section>
+
+    {oyunlar.map((o) => {
+      const d = o.data;
+      const k = d.kimlik as 'wos' | 'bs';
+      return (
+        <section class="basin-oyun" aria-labelledby={`basin-${k}`}>
+          <OyunLogosu oyun={k} dil={dil} sinif="basin-logo" genislik={240} />
+          <h2 id={`basin-${k}`}>{d.ad}{d.altAd && dil === 'tr' && ` · ${d.altAd}`}</h2>
+          <table class="bilgi-tablosu">
+            <tbody>
+              <tr><th scope="row">{I.bilgi.ad}</th><td>{d.ad}{d.altAd && dil === 'tr' && ` (${d.altAd})`}</td></tr>
+              <tr><th scope="row">{I.bilgi.tur}</th><td>{d.tur}</td></tr>
+              <tr><th scope="row">{I.bilgi.platform}</th><td>iOS</td></tr>
+              <tr><th scope="row">{I.bilgi.cikis}</th><td><time datetime={d.cikis}>{d.cikisMetin}</time></td></tr>
+              <tr><th scope="row">{I.bilgi.fiyat}</th><td>{m.fiyat}</td></tr>
+              <tr><th scope="row">{I.bilgi.yas}</th><td>{d.yas}</td></tr>
+              <tr><th scope="row">{I.bilgi.magaza}</th><td><a href={d.appStoreUrl}>{d.appStoreUrl.replace('https://', '')}</a></td></tr>
+            </tbody>
+          </table>
+          <div class="kopyala-blok"><h3>{I.k50}</h3><p>{d.basin50}</p></div>
+          <div class="kopyala-blok"><h3>{I.k100}</h3><p>{d.basin100}</p></div>
+          <h3>{I.indirB}</h3>
+          <ul class="indirmeler">
+            {DOSYALAR[k].map((f) => <li><a href={f.yol} download>{f.ad}<span>{boyutMetni(f.yol, dil)}</span></a></li>)}
+          </ul>
+          <p class="basin-rozet"><AppStoreRozeti dil={dil} url={d.appStoreUrl} oyun={d.ad} /></p>
+        </section>
+      );
+    })}
+
+    <section class="basin-oyun" aria-labelledby="logo">
+      <h2 id="logo">{I.logoB}</h2>
+      <ul class="indirmeler">
+        <li><a href="/basin/sultan-siege-studio-ikon-1024.png" download>{I.dosya.studyoIkon}<span>{boyutMetni('/basin/sultan-siege-studio-ikon-1024.png', dil)}</span></a></li>
+      </ul>
+    </section>
+    <section class="basin-oyun duz-metin" aria-labelledby="kullanim">
+      <h2 id="kullanim">{I.notB}</h2>
+      <p>{I.not}</p>
+      <h2>{I.iletisimB}</h2>
+      <p>{I.iletisim} <a href={`mailto:${EPOSTA}`}>{EPOSTA}</a></p>
+    </section>
+  </div>
+</Temel>

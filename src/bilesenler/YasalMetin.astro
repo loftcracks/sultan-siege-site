@@ -1,0 +1,8 @@
+---
+// Yasal metin sarmalayıcısı: <article class="yasal" data-oyun data-sayfa>. Gövde src/lib/yasal.mjs'ten gelir
+// (kaynakla BİREBİR metin; yalnız biçim). Yasal metin kapısı (kapi/yasal.mjs) bu öğenin düz metnini kaynakla karşılaştırır.
+import type { Dil, Oyun, YasalSayfa } from '../rotalar';
+interface Props { oyun: Oyun; sayfa: YasalSayfa; dil: Dil; html: string; }
+const { oyun, sayfa, dil, html } = Astro.props;
+---
+<article class="yasal" data-oyun={oyun} data-sayfa={sayfa} lang={dil} set:html={html} />

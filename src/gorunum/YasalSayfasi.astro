@@ -1,0 +1,36 @@
+---
+// Oyun yasal sayfası (korunan yol): kırıntı, birebir metin, içindekiler (masaüstü), bu oyunun diğer sayfaları, oyuna dönüş.
+import Temel from '../duzen/Temel.astro';
+import YasalMetin from '../bilesenler/YasalMetin.astro';
+import DestekKartlari from '../bilesenler/DestekKartlari.astro';
+import Buton from '../bilesenler/Buton.astro';
+import { yasalGovde, capalar } from '../lib/yasal.mjs';
+import { OYUN_AD, yol, type Dil, type Rota } from '../rotalar';
+import { t } from '../i18n';
+interface Props { rota: Rota; dil: Dil; }
+const { rota, dil } = Astro.props;
+const m = t(dil);
+const oyun = rota.oyun!;
+const { govde, icindekiler } = capalar(yasalGovde(oyun, rota.sayfa!, dil));
+const OG = { wos: '/og/war-of-sultan.jpg', bs: '/og/banners-and-sails.jpg', fw: '/og/fatih-wars.jpg' } as const;
+const og = { yol: OG[oyun], alt: `${OYUN_AD[oyun]} — ${rota.baslik[dil].split(' — ')[0]}` };
+const appId = oyun === 'wos' ? '6841590605' : oyun === 'bs' ? '6837544504' : undefined;
+---
+<Temel dil={dil} rota={rota} og={og} appId={appId}>
+  <div class="ic yasal-duzen">
+    <div>
+      <YasalMetin oyun={oyun} sayfa={rota.sayfa!} dil={dil} html={govde} />
+      <section class="yasal-alt" aria-labelledby="diger-sayfalar">
+        <h2 id="diger-sayfalar">{m.buOyununSayfalari}</h2>
+        <DestekKartlari oyun={oyun} dil={dil} haric={rota.sayfa} />
+        <Buton href={yol(oyun, dil)} tur="ikincil" ikon="ok">{m.oyunaDon(OYUN_AD[oyun])}</Buton>
+      </section>
+    </div>
+    {icindekiler.length > 2 && (
+      <aside class="icindekiler" aria-labelledby="icindekiler-baslik">
+        <h2 id="icindekiler-baslik">{m.icindekiler}</h2>
+        <ol>{icindekiler.map((b) => <li><a href={`#${b.id}`}>{b.metin}</a></li>)}</ol>
+      </aside>
+    )}
+  </div>
+</Temel>
