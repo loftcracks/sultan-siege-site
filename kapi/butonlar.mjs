@@ -24,12 +24,15 @@ const yollar = htmlDosyalari().map((d) => siteYolu(d));
 const { sunucu, taban } = await baslat(DIST);
 const tarayici = await chromium.launch();
 try {
+  // Ekran dışı bölümler content-visibility ile ertelenir; axe bunları "belirsiz" sayıp atlar. Ölçümden önce hepsi açılır.
+  const HEPSI_ACIK = { content: '*{content-visibility:visible!important}' };
   for (const genislik of [390, 1440]) {
     const bag = await tarayici.newContext({ viewport: { width: genislik, height: genislik === 390 ? 844 : 900 }, deviceScaleFactor: 1 });
     const sayfa = await bag.newPage();
     let olculen = 0;
     for (const yol of yollar) {
       await sayfa.goto(taban + yol, { waitUntil: 'load' });
+      await sayfa.addStyleTag(HEPSI_ACIK);
       // taşma
       const tasma = await sayfa.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }));
       r.dene(tasma.sw <= tasma.iw, `${genislik}px ${yol}: yatay taşma (scrollWidth ${tasma.sw} > ${tasma.iw})`);
@@ -126,13 +129,16 @@ try {
     r.dene(hareket === 0, `${genislik}px reduced-motion altında ${hareket} öğe hareketli`);
     await bag.close();
   }
-  // ara genişliklerde yalnız taşma
+  // ara genişliklerde yalnız taşma + maket etiketlerinin kırpılmaması (masa overflow:hidden olduğu için taşma ölçümü görmez)
   for (const genislik of [360, 768, 1024, 1920]) {
     const sayfa = await tarayici.newPage({ viewport: { width: genislik, height: 900 } });
     for (const yol of yollar) {
       await sayfa.goto(taban + yol, { waitUntil: 'load' });
+      await sayfa.addStyleTag(HEPSI_ACIK);
       const sw = await sayfa.evaluate(() => document.documentElement.scrollWidth);
       r.dene(sw <= genislik, `${genislik}px ${yol}: yatay taşma (scrollWidth ${sw})`);
+      const kirpik = await sayfa.evaluate(() => [...document.querySelectorAll('.kunye')].map((e) => e.getBoundingClientRect()).filter((k) => k.left < 0 || k.right > innerWidth).length);
+      r.dene(kirpik === 0, `${genislik}px ${yol}: ${kirpik} maket etiketi ekranın dışına taşıyor`);
     }
     await sayfa.close();
   }

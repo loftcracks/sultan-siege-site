@@ -58,6 +58,7 @@ const ORNEKLER = [
   ['buton', 'kapi/butonlar.mjs', 'alt bilgi bağlantısı 20 px', (d) => yaz(d, css(d), (s) => s + '\n.alt li a{min-height:20px!important;padding:0}')],
   ['buton', 'kapi/butonlar.mjs', 'ikincil metin kontrastı düşürüldü', (d) => yaz(d, css(d), (s) => s + '\n:root{--metin-2:#b8c4c4!important}')],
   ['buton', 'kapi/butonlar.mjs', 'galeri sayfayı yatay taşırıyor', (d) => yaz(d, css(d), (s) => s + '\n.galeri{overflow:visible!important}')],
+  ['buton', 'kapi/butonlar.mjs', 'maket ızgarası masadan taşıyor (kırpılan etiket)', (d) => yaz(d, css(d), (s) => s + '\n.maket{grid-template-columns:repeat(3,minmax(420px,1fr))!important}')],
   ['buton', 'kapi/butonlar.mjs', 'odak halkası 1 px', (d) => yaz(d, css(d), (s) => s + '\n*:focus-visible{outline-width:1px!important}')],
   ['lighthouse', 'kapi/lighthouse.mjs', 'ana sayfada description ve lang kaldırıldı', (d) => yaz(d, 'index.html', (s) => s.replace(/<meta name="description"[^>]*>/, '').replace('<html lang="tr">', '<html>')), ['--sayfalar', '/']],
 ];

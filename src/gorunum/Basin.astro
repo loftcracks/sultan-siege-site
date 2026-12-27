@@ -75,7 +75,7 @@ const DOSYALAR = {
 
     {oyunlar.map(({ data: d }) => (
       <section class="basin-oyun" aria-labelledby={`basin-${d.kimlik}`}>
-        <h2 id={`basin-${d.kimlik}`}><OyunIkonu oyun={d.kimlik} boy={72} /><span>{d.ad}{d.altAd && ` · ${d.altAd}`}</span></h2>
+        <h2 id={`basin-${d.kimlik}`}><OyunIkonu oyun={d.kimlik} boy={72} /><span>{d.ad}{d.altAd && ` (${d.altAd})`}</span></h2>
         <table class="bilgi-tablosu">
           <tbody>
             <tr><th scope="row">{I.bilgi.ad}</th><td>{d.ad}{d.altAd && ` (${d.altAd})`}</td></tr>

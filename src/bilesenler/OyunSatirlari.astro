@@ -14,7 +14,7 @@ const m = t(dil);
     <li>
       <OyunIkonu oyun={d.kimlik} boy={72} />
       <div>
-        <h3>{d.ad}{d.altAd && ` · ${d.altAd}`}</h3>
+        <h3>{d.ad}{d.altAd && ` (${d.altAd})`}</h3>
         <p class="durum-satiri">{d.tur} · {d.magaza ? m.magazada : m.yapimda}</p>
         <p>{d.anlat}</p>
         <Buton href={yol(d.kimlik, dil)} tur="ucuncul" ek={d.ad}>{m.oyunuIncele}</Buton>

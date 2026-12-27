@@ -9,8 +9,8 @@
 /* Yalnız Arapça sayfa kullanır (html[lang='ar']); diğer sayfalar bu dosyayı indirmez. */
 @font-face { font-family: 'Cairo'; font-style: normal; font-weight: 200 1000; font-display: swap; src: url('../font/cairo-arabic.woff2') format('woff2'); unicode-range: U+0020, U+00A0, U+060C-060D, U+0615, U+061B, U+061F, U+0621-063A, U+0640-0656, U+0658, U+0660-0671, U+0679, U+067E, U+0686, U+06A9, U+06AF, U+06CC, U+06D4, U+06F0-06F9, U+FD3E-FD3F, U+FDF2, U+FE82-FEFC; }
 /* Yazı tipi gelene kadar aynı yeri kaplayan yedekler (düzen kayması olmasın): oranlar yazı tipi ölçülerinden hesaplandı. */
-@font-face { font-family: 'Baslik Yedek'; src: local('Arial Bold Italic'), local('Arial-BoldItalicMT'), local('Roboto Bold Italic'); size-adjust: 83%; ascent-override: 120.5%; descent-override: 24.1%; line-gap-override: 0%; }
-@font-face { font-family: 'Manrope Yedek'; src: local('Arial'), local('ArialMT'), local('Roboto'); size-adjust: 103.1%; ascent-override: 103.4%; descent-override: 29.1%; line-gap-override: 0%; }
+@font-face { font-family: 'Baslik Yedek'; src: local('Arial Bold Italic'), local('Arial-BoldItalicMT'); size-adjust: 83%; ascent-override: 120.5%; descent-override: 24.1%; line-gap-override: 0%; }
+@font-face { font-family: 'Manrope Yedek'; src: local('Arial'), local('ArialMT'); size-adjust: 103.1%; ascent-override: 103.4%; descent-override: 29.1%; line-gap-override: 0%; }
 
 :root {
   --murekkep: #0B2829; --mat: #0D8F80; --mat-koyu: #0A6B62; --kum: #EBD0A0; --deniz: #0F4173; --gece: #1A120D;
@@ -98,11 +98,12 @@ main:focus { outline: none; }
 .soz > p { font-weight: 700; font-size: clamp(1.05rem, 1.45vw, 1.4rem); line-height: 1.4; margin: .55em auto 0; text-wrap: balance; }
 :lang(en) .soz h1 { font-size: clamp(2.4rem, 6.3vw, 6.8rem); }
 :lang(ar) .soz h1 { font-size: clamp(2.2rem, 5.6vw, 6rem); line-height: 1.2; }
+:lang(ar) .soz > p { margin-top: 1em; }
 .davet { width: max-content; max-width: 100%; margin: 16px auto 0; padding: 14px 22px; background: var(--kagit); border-radius: 4px; box-shadow: 0 6px 14px #03302b66; font-size: 16px; font-weight: 600; }
 .davet strong { font-size: 1.35em; letter-spacing: .06em; }
 /* Maket sırası ve ışın her dilde aynıdır (soldan sağa); yalnız künye yazısı sayfanın yönünü izler. */
 .maket-saha { position: relative; direction: ltr; max-width: 1720px; margin: clamp(20px, 4.6vw, 84px) auto 0; }
-.maket { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0 1.5vw 56px; list-style: none; direction: ltr; }
+.maket { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0 1.5vw 56px; list-style: none; direction: ltr; }
 .parca { position: relative; }
 .parca a { display: block; text-decoration: none; }
 .kara { width: 112%; max-width: none; margin-left: -6%; filter: drop-shadow(0 22px 16px #03302b99); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
@@ -111,6 +112,7 @@ main:focus { outline: none; }
 .parca a:hover .kara { transform: translateY(-10px); }
 .kunye { position: relative; z-index: 2; display: flex; align-items: center; gap: 12px; width: max-content; max-width: 92%; margin: -14px auto 0; padding-block: 9px; padding-inline: 9px 20px; background: var(--kagit); color: var(--murekkep); border-radius: 4px; box-shadow: 0 6px 14px #03302b66; }
 [dir='rtl'] .kunye { direction: rtl; }
+.kunye > picture, h2 > picture, .logo-yazi > picture { flex: none; }
 .kunye .oyun-ikonu { width: 50px; height: 50px; border-radius: 11px; }
 .kunye b { display: block; font: italic 800 22px/1.05 'Baslik', 'Baslik Yedek', sans-serif; }
 .kunye small { display: block; font-weight: 700; font-size: 14px; line-height: 1.35; color: var(--metin-2); }
@@ -177,7 +179,8 @@ img.oyun-logo { width: 220px; }
 .mat-serit .kesit { top: calc(100% - 1px); }
 
 /* ---- bölümler (oyun sayfası) ---- */
-.bolum { position: relative; padding: var(--bosluk) var(--kenar) clamp(56px, 6vw, 88px); }
+/* Ekran dışındaki bölümlerin yerleşimi yaklaşınca yapılır (ilk yükte işlemci süresi yaklaşık dörtte bir azalır). */
+.bolum { content-visibility: auto; contain-intrinsic-size: auto 900px; position: relative; padding: var(--bosluk) var(--kenar) clamp(56px, 6vw, 88px); }
 .bolum > h2, .iki-sutun h2, .uyg h2, .uzun-metin h2 { font-size: clamp(2rem, 3.4vw, 3.2rem); margin-bottom: clamp(24px, 3vw, 40px); }
 .z-sis { background: var(--sis); }
 .z-kagit { background: var(--kagit); }
@@ -340,6 +343,11 @@ img.oyun-logo { width: 220px; }
   .dil-masa { border: 0; margin: 0; padding: 0; }
   .dil-masa a:not([aria-current]) { display: none; }
 }
+@media (max-width: 1000px) {
+  .kunye { padding-inline-end: 14px; }
+  .kunye small i { display: none; }
+  .kunye small span { display: block; white-space: normal; }
+}
 @media (max-width: 900px) {
   .iki-sutun, .adimlar { grid-template-columns: 1fr; }
   .yasal-duzen { grid-template-columns: minmax(0, 1fr); }
@@ -355,6 +363,7 @@ img.oyun-logo { width: 220px; }
   :lang(en) .soz h1 { font-size: clamp(2.4rem, 12vw, 3.4rem); }
   :lang(ar) .soz h1 { font-size: clamp(2rem, 9.6vw, 2.8rem); }
   .soz > p { margin: .5em 0 0; font-size: 1rem; }
+  :lang(ar) .soz > p { margin-top: .6em; }
   .davet { margin-inline: 0; }
   .maket-saha { margin-top: 0; }
   .maket { grid-template-columns: 1fr; padding: 4px 16px 48px; }
@@ -367,8 +376,6 @@ img.oyun-logo { width: 220px; }
   .kunye .oyun-ikonu { width: 42px; height: 42px; }
   .kunye b { font-size: 17px; }
   .kunye small { font-size: 12.5px; }
-  .kunye small i { display: none; }
-  .kunye small span { display: block; white-space: normal; }
   .isin { display: none; }
   .saha, .saha.ters { grid-template-columns: 1fr; min-height: 0; }
   .kare { order: -1; min-height: 0; aspect-ratio: 16 / 10; }
@@ -383,7 +390,7 @@ img.oyun-logo { width: 220px; }
   .indirmeler a { flex-wrap: wrap; gap: 0 16px; }
 }
 @media (max-width: 380px) {
-  .maket .kunye .oyun-ikonu { display: none; }
+  .maket .kunye > picture { display: none; }
   .kunye { padding-inline: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
