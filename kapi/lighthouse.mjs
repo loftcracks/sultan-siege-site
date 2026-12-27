@@ -12,7 +12,7 @@ import { DIST, Rapor, KOK, arg } from './ortak.mjs';
 import { baslat } from '../scripts/sunucu.mjs';
 
 const r = new Rapor('5 · Lighthouse (mobil, yerel)');
-const SAYFALAR = (arg('--sayfalar', '/,/en/,/war-of-sultan/,/banners-and-sails/,/war-of-sultan/gizlilik/,/hakkimizda/')).split(',');
+const SAYFALAR = (arg('--sayfalar', '/,/en/,/ar/,/war-of-sultan/,/banners-and-sails/,/tagstorm/,/war-of-sultan/gizlilik/,/hakkimizda/')).split(',');
 const OLCUM = Math.max(1, Number(arg('--olcum', '3')) || 3);
 const ESIK = { seo: 100, performance: 95, accessibility: 95 };
 const RAPOR = path.join(KOK, 'kapi', 'rapor', 'lighthouse');
