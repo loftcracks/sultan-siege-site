@@ -1,6 +1,6 @@
 {
   "_not": "Yasal metinlerin bayt bayt kopyası. Kaynak: war-of-sultan deposu (oyunun gösterdiği metin). Elle düzenleme yok; scripts/yasal_esitle.mjs yazar.",
-  "tarih": "2026-12-09",
+  "tarih": "2026-12-27",
   "dosyalar": {
     "wos/gizlilik.tr.txt": {
       "kaynak": "client/data/legal_gizlilik.txt",
@@ -68,11 +68,11 @@
     },
     "bs/gizlilik.tr.html": {
       "kaynak": "site/banners-and-sails/tr/gizlilik/index.html",
-      "sha256": "3ee36a2ef5d7597cc50a129f84bfc6478dcad233b44b45443ad4596806e0db76"
+      "sha256": "ffe4fb0c1a17c0ec414d8a488af5e10c3d3a16a0019efb5dffb5245fb2cf3c81"
     },
     "bs/gizlilik.en.html": {
       "kaynak": "site/banners-and-sails/en/privacy/index.html",
-      "sha256": "00ee9be269496e8f532daab5d7036087192ff8d059f7197603948611b85e6ede"
+      "sha256": "c166ecbb0be269424d8e049351976fcf5db8b29f4a51c327e0c25da237a79c66"
     },
     "bs/kosullar.tr.html": {
       "kaynak": "site/banners-and-sails/tr/kullanim-sartlari/index.html",
@@ -98,5 +98,6 @@
       "kaynak": "site/banners-and-sails/en/delete-account/index.html",
       "sha256": "10b65b52a9dae64ac92b6408a8d5b327b113e36cdeca9c987c289a406d6a6076"
     }
-  }
+  },
+  "_bs_gizlilik_not": "bs/gizlilik.tr.html ve bs/gizlilik.en.html 2026-12-27'de dogrudan ottoman-pasha deposunun surum-1.1.2 dalindan (cb26105, docs/yayin/banners_sails/site/) alindi: kullanim olaylari + hata raporlari beyani, yururluk 27 Aralik 2026. war-of-sultan deposundaki site/banners-and-sails/ kopyasi ESKI; scripts/yasal_esitle.mjs kosmadan once orayi guncelle, yoksa eski metin geri gelir. Ozetler CRLF baytlardan hesaplanir (kopyalar Windows calisma kopyasinda CRLF); LF kopyada kapi 2b icin 24 dosyayi CRLF'e cevir."
 }
