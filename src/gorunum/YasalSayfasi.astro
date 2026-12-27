@@ -5,15 +5,15 @@ import YasalMetin from '../bilesenler/YasalMetin.astro';
 import DestekKartlari from '../bilesenler/DestekKartlari.astro';
 import Buton from '../bilesenler/Buton.astro';
 import { yasalGovde, capalar } from '../lib/yasal.mjs';
-import { OYUN_AD, yol, type Dil, type Rota } from '../rotalar';
+import { OYUN_AD, SAYFA_AD, yol, type Dil, type Rota, type YasalOyun } from '../rotalar';
 import { t } from '../i18n';
 interface Props { rota: Rota; dil: Dil; }
 const { rota, dil } = Astro.props;
 const m = t(dil);
-const oyun = rota.oyun!;
+const oyun = rota.oyun as YasalOyun;
 const { govde, icindekiler } = capalar(yasalGovde(oyun, rota.sayfa!, dil));
 const OG = { wos: '/og/war-of-sultan.jpg', bs: '/og/banners-and-sails.jpg', fw: '/og/fatih-wars.jpg' } as const;
-const og = { yol: OG[oyun], alt: `${OYUN_AD[oyun]} — ${rota.baslik[dil].split(' — ')[0]}` };
+const og = { yol: OG[oyun], alt: `${OYUN_AD[oyun]} — ${SAYFA_AD[rota.sayfa!][dil]}` };
 const appId = oyun === 'wos' ? '6841590605' : oyun === 'bs' ? '6837544504' : undefined;
 ---
 <Temel dil={dil} rota={rota} og={og} appId={appId}>
@@ -23,7 +23,7 @@ const appId = oyun === 'wos' ? '6841590605' : oyun === 'bs' ? '6837544504' : und
       <section class="yasal-alt" aria-labelledby="diger-sayfalar">
         <h2 id="diger-sayfalar">{m.buOyununSayfalari}</h2>
         <DestekKartlari oyun={oyun} dil={dil} haric={rota.sayfa} />
-        <Buton href={yol(oyun, dil)} tur="ikincil" ikon="ok">{m.oyunaDon(OYUN_AD[oyun])}</Buton>
+        <Buton href={yol(oyun, dil)} tur="ikincil">{m.oyunaDon(OYUN_AD[oyun])}</Buton>
       </section>
     </div>
     {icindekiler.length > 2 && (

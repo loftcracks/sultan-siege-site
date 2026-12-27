@@ -1,0 +1,34 @@
+---
+// Ana sayfadaki oyun bölümü: H2 = oyunun adı, büyük söz, iki cümle, rozet ya da durum, sayfa bağlantısı ve kenara
+// dayanan gerçek kare. Zemin rengi oyunun yeridir: nehir (kum), liman (deniz), oda (gece).
+import { Picture } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import AppStoreRozeti from './AppStoreRozeti.astro';
+import Buton from './Buton.astro';
+import Kesit from './Kesit.astro';
+import OyunIkonu from './OyunIkonu.astro';
+import { ZEMIN } from '../lib/zemin';
+import { yol, type Dil } from '../rotalar';
+import { t } from '../i18n';
+interface Props { oyun: CollectionEntry<'oyunlar'>; dil: Dil; ustten: Parameters<typeof Kesit>[0]['ustten']; ters?: boolean; }
+const { oyun, dil, ustten, ters = false } = Astro.props;
+const d = oyun.data;
+const m = t(dil);
+---
+<section class:list={['saha', ZEMIN[d.kimlik], { ters }]} aria-labelledby={`${d.kimlik}-ad`}>
+  <Kesit ustten={ustten} />
+  <div class="yazi">
+    <h2 id={`${d.kimlik}-ad`}><OyunIkonu oyun={d.kimlik} boy={52} /><span>{d.ad}{d.altAd && <span class="ikinci-ad"> {d.altAd}</span>}</span></h2>
+    <p class="slogan">{d.slogan}</p>
+    <p class="anlat">{d.anlat}</p>
+    <div class="is">
+      {d.magaza ? <AppStoreRozeti dil={dil} url={d.magaza.url} oyun={d.ad} /> : <span class="durum">{m.yapimda}</span>}
+      <Buton href={yol(d.kimlik, dil)} tur="ucuncul" ek={d.ad}>{m.oyunuIncele}</Buton>
+    </div>
+    <p class="bilgi">{d.magaza ? m.ucretsiz(d.yas) : m.yapimBilgi(d.yas)}</p>
+  </div>
+  <figure class="kare">
+    <Picture src={d.kartGorsel} alt={d.kartAlt} formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 800, 1140, 1530]} sizes="(max-width: 760px) 100vw, 59vw" loading="lazy" decoding="async" />
+    {!d.magaza && <figcaption>{m.ekranTasarimi}</figcaption>}
+  </figure>
+</section>

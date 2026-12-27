@@ -4,11 +4,11 @@ import sitemap from '@astrojs/sitemap';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ROTALAR, ALAN, EPOSTA } from './src/rotalar.ts';
+import { ROTALAR, ALAN, DILLER, EPOSTA, VARSAYILAN_DIL, rotaDilleri } from './src/rotalar.ts';
 
 // URL -> rota (sitemap hreflang ve filtre için)
 const URL_ROTA = new Map();
-for (const r of ROTALAR) for (const dil of ['tr', 'en']) URL_ROTA.set(ALAN + r.yol[dil], r);
+for (const r of ROTALAR) for (const dil of rotaDilleri(r)) URL_ROTA.set(ALAN + r.yol[dil], r);
 
 /** Derleme sonrası kök dosyalar: /sitemap.xml (korunan ad), robots.txt, security.txt (Expires = +365 gün). */
 function kokDosyalar() {
@@ -24,7 +24,7 @@ function kokDosyalar() {
         const bitis = new Date(Date.now() + 365 * 864e5).toISOString().replace(/\.\d{3}Z$/, 'Z');
         fs.mkdirSync(path.join(dist, '.well-known'), { recursive: true });
         fs.writeFileSync(path.join(dist, '.well-known', 'security.txt'),
-          `Contact: mailto:${EPOSTA}\nExpires: ${bitis}\nPreferred-Languages: tr, en\nCanonical: ${ALAN}/.well-known/security.txt\n`);
+          `Contact: mailto:${EPOSTA}\nExpires: ${bitis}\nPreferred-Languages: tr, en, ar\nCanonical: ${ALAN}/.well-known/security.txt\n`);
       },
     },
   };
@@ -35,7 +35,7 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   build: { format: 'directory', assets: 'gorsel/a', inlineStylesheets: 'never' },
-  i18n: { locales: ['tr', 'en'], defaultLocale: 'tr', routing: { prefixDefaultLocale: false } },
+  i18n: { locales: DILLER, defaultLocale: 'tr', routing: { prefixDefaultLocale: false } },
   prefetch: false,
   devToolbar: { enabled: false },
   image: { responsiveStyles: false },
@@ -51,9 +51,8 @@ export default defineConfig({
         return {
           ...oge,
           links: [
-            { lang: 'tr', url: ALAN + r.yol.tr },
-            { lang: 'en', url: ALAN + r.yol.en },
-            { lang: 'x-default', url: ALAN + r.yol.tr },
+            ...rotaDilleri(r).map((dil) => ({ lang: dil, url: ALAN + r.yol[dil] })),
+            { lang: 'x-default', url: ALAN + r.yol[VARSAYILAN_DIL] },
           ],
         };
       },

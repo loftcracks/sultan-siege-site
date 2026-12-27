@@ -1,11 +1,18 @@
 # Sultan Siege Studio
 
-> Sultan Siege Studio is an independent game studio in Türkiye that develops strategy games for iOS. Its games turn sieges, sea power and command into game rules. Both games are free to download on the App Store and offer optional in-app purchases.
+> Sultan Siege Studio is an independent studio in Türkiye that makes war and strategy games for iPhone. Each game is a battle over one place: a river (War of Sultan), a harbor city (Banners & Sails) and the player's own room (Tagstorm). War of Sultan and Banners & Sails are on the App Store, free to download, with optional in-app purchases. Tagstorm is in development.
 
 ## Games
 
-- [War of Sultan](https://sultansiege.site/war-of-sultan/en/): Real-time 1v1 card duel (iOS, December 2026). Players deploy troops with an 8-card deck, then take personal command of one soldier with a joystick; three-minute matches over six towers on both banks of a river. App Store: https://apps.apple.com/app/id6841590605
-- [Banners & Sails](https://sultansiege.site/banners-and-sails/en/): City building and raids (iOS, December 2026). Players pick the Ottomans, Romans, Vikings or Chinese, build a harbor city on a strait and raid rival cities by land and sea. Turkish name: İskele Sancak. App Store: https://apps.apple.com/app/id6837544504
+- [War of Sultan](https://sultansiege.site/war-of-sultan/en/): Real-time 1v1 card battle (iPhone, December 2026). Players deploy troops with an 8-card deck, then take personal command of one soldier with a joystick; three-minute matches over six towers on both banks of a river. App Store: https://apps.apple.com/app/id6841590605
+- [Banners & Sails](https://sultansiege.site/banners-and-sails/en/): City building and naval raids (iPhone, December 2026). Players pick the Ottomans, Romans, Vikings or Chinese, build a harbor city on a strait and raid rival cities by land and sea. Turkish name: İskele Sancak. App Store: https://apps.apple.com/app/id6837544504
+- [Tagstorm](https://sultansiege.site/tagstorm/en/): AR laser tag for iPhone, in development. Two players in the same room face each other phone to phone, or one player holds off waves of drones. For players aged 18 and over. Not yet on the App Store.
+
+## Apps in development
+
+- My ADHD Fellow: a calm feed for adults with ADHD.
+- HyperVideos: ready-made video templates for businesses.
+- Videocutlord: an iPhone video editor that works offline.
 
 ## Support
 
@@ -19,4 +26,9 @@
 - [About](https://sultansiege.site/en/about/)
 - [Press kit](https://sultansiege.site/en/press/)
 - [Legal information](https://sultansiege.site/en/legal/)
-- Turkish home page: https://sultansiege.site/
+
+## Languages
+
+- English: https://sultansiege.site/en/
+- Turkish: https://sultansiege.site/
+- Arabic (home and game pages): https://sultansiege.site/ar/

@@ -1,5 +1,5 @@
 // schema.org düğümleri (brief §9.3). Kişi bilgisi YOK (founder/member yazılmaz); puan/yorum YOK (uydurma yasak).
-import { ALAN, EPOSTA, kirintilar, type Dil, type Rota } from '../rotalar';
+import { ALAN, DILLER, EPOSTA, OYUN_AD, kirintilar, yol, type Dil, type Oyun, type Rota } from '../rotalar';
 
 export const STUDYO_ID = `${ALAN}/#studyo`;
 export const SITE_ID = `${ALAN}/#site`;
@@ -17,7 +17,7 @@ export function organizasyon() {
 }
 
 export function webSitesi() {
-  return { '@type': 'WebSite', '@id': SITE_ID, url: `${ALAN}/`, name: 'Sultan Siege Studio', inLanguage: ['tr', 'en'], publisher: { '@id': STUDYO_ID } };
+  return { '@type': 'WebSite', '@id': SITE_ID, url: `${ALAN}/`, name: 'Sultan Siege Studio', inLanguage: DILLER, publisher: { '@id': STUDYO_ID } };
 }
 
 export function webSayfasi(r: Rota, dil: Dil) {
@@ -43,15 +43,34 @@ export function kirintiListesi(r: Rota, dil: Dil) {
   };
 }
 
-export interface OyunVerisi {
-  ad: string; aciklama: string; url: string; gorsel: string; tur: string[]; dil: Dil; cikis: string; yas: string; appStoreUrl: string;
+/** Ana sayfadaki üç oyun, sayfadaki sırayla. */
+export function oyunListesi(oyunlar: Oyun[], dil: Dil) {
+  return {
+    '@type': 'ItemList',
+    '@id': `${ALAN}${yol('ana', dil)}#oyunlar`,
+    numberOfItems: oyunlar.length,
+    itemListElement: oyunlar.map((o, i) => ({ '@type': 'ListItem', position: i + 1, name: OYUN_AD[o], url: `${ALAN}${yol(o, dil)}` })),
+  };
 }
+
+export interface OyunVerisi {
+  ad: string; digerAd?: string; aciklama: string; url: string; gorsel: string; tur: string[]; dil: Dil; yas: string;
+  /** Yalnız yayındaki oyunda dolu; yapımdaki oyunda mağaza, fiyat ve tarih alanı üretilmez. */
+  magaza?: { cikis: string; url: string };
+}
+
+const TEKLIF_ACIKLAMA: Record<Dil, string> = {
+  tr: 'Ücretsiz; uygulama içi satın alma içerir.',
+  en: 'Free; offers in-app purchases.',
+  ar: 'مجانية؛ تتضمن مشتريات داخل التطبيق.',
+};
 
 export function videoOyun(o: OyunVerisi) {
   return {
     '@type': ['VideoGame', 'MobileApplication'],
     '@id': `${o.url}#oyun`,
     name: o.ad,
+    ...(o.digerAd ? { alternateName: o.digerAd } : {}),
     description: o.aciklama,
     url: o.url,
     image: o.gorsel,
@@ -61,15 +80,19 @@ export function videoOyun(o: OyunVerisi) {
     genre: o.tur,
     playMode: 'MultiPlayer',
     inLanguage: o.dil,
-    datePublished: o.cikis,
     contentRating: o.yas,
     publisher: { '@id': STUDYO_ID },
     author: { '@id': STUDYO_ID },
-    installUrl: o.appStoreUrl,
-    offers: {
-      '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: o.appStoreUrl,
-      description: o.dil === 'tr' ? 'Ücretsiz; uygulama içi satın alma içerir.' : 'Free; offers in-app purchases.',
-    },
+    ...(o.magaza
+      ? {
+          datePublished: o.magaza.cikis,
+          installUrl: o.magaza.url,
+          offers: {
+            '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: o.magaza.url,
+            description: TEKLIF_ACIKLAMA[o.dil],
+          },
+        }
+      : { creativeWorkStatus: 'In development' }),
   };
 }
 

@@ -1,7 +1,7 @@
 ---
-// <head> SEO etiketleri: title, description, canonical, hreflang (tr/en/x-default, karşılıklı), robots, OG, Twitter,
-// Smart App Banner (yalnız oyun sayfaları). Değerler rota tablosundan gelir.
-import { ALAN, type Dil, type Rota } from '../rotalar';
+// <head> SEO etiketleri: title, description, canonical, hreflang (yalnız var olan diller + x-default = İngilizce,
+// karşılıklı), robots, OG, Twitter, Smart App Banner (yalnız App Store'daki oyunlar). Değerler rota tablosundan gelir.
+import { ALAN, DILLER, VARSAYILAN_DIL, rotaDilleri, type Dil, type Rota } from '../rotalar';
 interface Props {
   rota?: Rota;
   dil: Dil;
@@ -14,27 +14,25 @@ interface Props {
 const { rota, dil, baslik, aciklama, og, appId, noindex } = Astro.props;
 const indeksYok = noindex || (rota && !rota.indeks);
 const url = rota ? ALAN + rota.yol[dil] : undefined;
-const LOCALE = { tr: 'tr_TR', en: 'en_US' } as const;
-const diger: Dil = dil === 'tr' ? 'en' : 'tr';
+// Google Search Console alan doğrulaması (gizli değil): yalnız ana sayfalarda. Dosya yöntemi: public/googlec557dd08f56a62af.html
+const GOOGLE_DOGRULAMA = '2Hfsa6b2rCZVbwdheCIBjjv1DTRoME21lclTnBQiK_E';
+const LOCALE: Record<Dil, string> = { tr: 'tr_TR', en: 'en_US', ar: 'ar_AR' };
+const digerleri = (rota ? rotaDilleri(rota) : DILLER).filter((d) => d !== dil);
 ---
 <title>{baslik}</title>
 <meta name="description" content={aciklama} />
+{rota?.kimlik === 'ana' && <meta name="google-site-verification" content={GOOGLE_DOGRULAMA} />}
 {indeksYok && <meta name="robots" content="noindex, follow" />}
 {url && <link rel="canonical" href={url} />}
-{rota && (
-  <>
-    <link rel="alternate" hreflang="tr" href={ALAN + rota.yol.tr} />
-    <link rel="alternate" hreflang="en" href={ALAN + rota.yol.en} />
-    <link rel="alternate" hreflang="x-default" href={ALAN + rota.yol.tr} />
-  </>
-)}
+{rota && rotaDilleri(rota).map((d) => <link rel="alternate" hreflang={d} href={ALAN + rota.yol[d]} />)}
+{rota && <link rel="alternate" hreflang="x-default" href={ALAN + rota.yol[VARSAYILAN_DIL]} />}
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Sultan Siege Studio" />
 <meta property="og:title" content={baslik} />
 <meta property="og:description" content={aciklama} />
 {url && <meta property="og:url" content={url} />}
 <meta property="og:locale" content={LOCALE[dil]} />
-<meta property="og:locale:alternate" content={LOCALE[diger]} />
+{digerleri.map((d) => <meta property="og:locale:alternate" content={LOCALE[d]} />)}
 <meta property="og:image" content={ALAN + og.yol} />
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />

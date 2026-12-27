@@ -94,7 +94,6 @@ await yaz(pub('favicon.ico'), async () => {
 // ---------------------------------------------------------------- War of Sultan
 const WOS_EKRAN_KOK = k('war-of-sultan', 'ekran', 'appstore_2868x1320');
 const WOS_ONIZ_KOK = k('war-of-sultan', 'ekran', 'onizleme_2868x1320');
-await yaz(s('wos/logo.png'), () => png(sharp(k('war-of-sultan', 'logo', 'wos_ana_logo_2048.png')).resize(1000)));
 await yaz(s('wos/ikon.png'), () => png(sharp(k('war-of-sultan', 'ikon', 'wos_ios_icon_1024.png')).resize(256, 256)));
 await yaz(s('wos/kart.webp'), () => webp(sharp(pub('basin/war-of-sultan-ekran-1.jpg')).extract(WOS_VITRIN)));
 for (const dil of ['tr', 'en']) {
@@ -189,7 +188,7 @@ await yaz(pub('og/studyo.jpg'), async () => {
 
 // ---------------------------------------------------------------- eski adresler (önceki sitenin paylaşım önizlemeleri)
 // Eski sayfalar ve sosyal ağ önbellekleri bu adreslere bağlı; canlı siteden alınmış kopyalar bayt bayt korunur.
-// Sitede hiçbir sayfa bunlara bağlanmaz (sitedeki tek WoS logosu src/gorsel/wos/logo.png).
+// Sitede hiçbir sayfa bunlara bağlanmaz (sayfalarda uygulama ikonu + metin kullanılır).
 const ESKI = path.join(V, '_site', 'gorsel');
 for (const ad of ['og.jpg', 'fw_og.jpg', 'wos_logo.webp']) {
   if (fs.existsSync(path.join(ESKI, ad))) await yaz(pub(`gorsel/${ad}`), kopya(path.join(ESKI, ad)));

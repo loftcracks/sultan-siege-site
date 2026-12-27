@@ -1,0 +1,15 @@
+---
+// Toprak kesiti: bölümün üst kenarındaki üç katmanlı ayraç (maketin kenarı gibi). En üst katman, üstteki bölümün
+// zeminine yakın renktedir; bu yüzden "ustten" hangi zeminden gelindiğini söyler. Süs: aria-hidden.
+interface Props { ustten: keyof typeof RENK; }
+const RENK = {
+  mat: ['#4A3019', '#6B4A2A', '#9C7A45'],
+  nehir: ['#5A3B1E', '#8A6235', '#D9B777'],
+  liman: ['#3B2614', '#6B4A2A', '#0B315A'],
+  oda: ['#8A6235', '#4A3019', '#1A120D'],
+  sis: ['#6B4A2A', '#9C7A45', '#C4D8D1'],
+  kagit: ['#6B4A2A', '#9C7A45', '#E6DDC6'],
+} as const;
+const [alt, orta, ust] = RENK[Astro.props.ustten];
+---
+<svg class="kesit" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path fill={alt} d="M0 0H1440V27L1392 34 1330 29 1262 41 1175 36 1098 45 1010 37 934 43 846 33 772 40 690 32 604 43 520 38 436 46 350 36 268 42 180 33 96 40 0 31Z" /><path fill={orta} d="M0 0H1440V17L1380 23 1318 18 1250 28 1168 24 1090 32 1002 25 926 30 840 21 764 28 684 20 598 30 512 26 430 33 344 24 260 29 174 21 90 27 0 19Z" /><path fill={ust} d="M0 0H1440V7L1376 12 1310 8 1244 16 1160 13 1082 20 996 14 918 18 834 10 758 16 676 9 590 18 506 15 422 21 338 13 254 17 168 10 84 15 0 8Z" /></svg>

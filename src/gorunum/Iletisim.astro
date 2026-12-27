@@ -10,25 +10,25 @@ const m = t(dil);
 const I = {
   tr: {
     h1: 'İletişim',
-    giris: 'Tüm sorular için tek adres: destek@sultansiege.site. Oyunla ilgili bir konuysa önce oyunun destek sayfasına bakmak en hızlı yol olabilir.',
+    giris: 'Bütün sorular için tek adresimiz var. Oyunla ilgili bir konuysa önce oyunun destek sayfasına bakmak en hızlı yol olabilir.',
     oyunB: 'Oyun desteği', oyun: 'Oynadığın oyunu seç; destek sayfasında sık sorulan sorular ve oyunun kendi iletişim bilgileri var.',
     basinB: 'Basın', basin: 'Logolar, ikonlar, ekran görüntüleri ve kısa açıklamalar basın kitinde.',
-    genelB: 'Genel', genel: 'Diğer her konu için e-posta gönderebilirsin.',
-    ekleB: 'E-postana eklemen işimizi kolaylaştırır',
+    genelB: 'Tagstorm, uygulamalar ve diğer konular', genel: 'Yapım aşamasındaki oyunumuz, uygulamalarımız ya da başka bir konu için e-posta gönderebilirsin.',
+    ekleB: 'Destek isterken e-postana ekle',
     ekle: ['oyunun adı (War of Sultan, Banners & Sails ya da Fatih Wars),', 'oyuncu adın ya da oyuncu numaran (oyunda Ayarlar › Destek bölümünde),', 'cihaz modelin ve iOS sürümün,', 'sorunun ne zaman olduğu; mümkünse bir ekran görüntüsü.'],
     uyari: 'Parola ya da kart bilgisi gönderme; oyunlarımız bunları istemez.',
   },
   en: {
     h1: 'Contact',
-    giris: 'One address for every question: destek@sultansiege.site. For anything about a game, its support page is often the quickest place to start.',
+    giris: 'We have one address for every question. For anything about a game, its support page is often the quickest place to start.',
     oyunB: 'Game support', oyun: 'Choose the game you play; its support page has frequently asked questions and the game\'s own contact details.',
     basinB: 'Press', basin: 'Logos, icons, screenshots and short descriptions are in the press kit.',
-    genelB: 'General', genel: 'For anything else, send us an e-mail.',
-    ekleB: 'What to include in your e-mail',
+    genelB: 'Tagstorm, apps and anything else', genel: 'For the game we are developing, our apps or any other topic, send us an e-mail.',
+    ekleB: 'What to include when you ask for support',
     ekle: ['the name of the game (War of Sultan, Banners & Sails or Fatih Wars),', 'your player name or player number (in the game under Settings › Support),', 'your device model and iOS version,', 'when the problem happened, and a screenshot if you can.'],
     uyari: 'Please do not send passwords or payment card details; our games do not ask for them.',
   },
-}[dil];
+}[dil as 'tr' | 'en'];
 ---
 <Temel dil={dil} rota={rota}>
   <div class="ic">
@@ -37,21 +37,25 @@ const I = {
       <p class="giris">{I.giris}</p>
       <a class="buyuk-eposta" href={`mailto:${EPOSTA}`}>{EPOSTA}</a>
     </div>
-    <div class="iletisim-kartlari">
+    <div class="duz-metin cizgili">
       <section aria-labelledby="k-oyun">
         <h2 id="k-oyun">{I.oyunB}</h2>
         <p>{I.oyun}</p>
-        <ul>
+        <ul class="bag-listesi">
           <li><a class="btn-ucuncul" href={yol(yasalKimlik('wos', 'destek'), dil)}>{m.wosDestek}</a></li>
           <li><a class="btn-ucuncul" href={yol(yasalKimlik('bs', 'destek'), dil)}>{m.bsDestek}</a></li>
           <li><a class="btn-ucuncul" href={yol('fw', dil)}>{m.fwDestek}</a></li>
         </ul>
       </section>
+      <section aria-labelledby="ekle">
+        <h2 id="ekle">{I.ekleB}</h2>
+        <ul>{I.ekle.map((e) => <li>{e}</li>)}</ul>
+        <p>{I.uyari}</p>
+      </section>
       <section aria-labelledby="k-basin">
         <h2 id="k-basin">{I.basinB}</h2>
         <p>{I.basin}</p>
-        <Buton href={yol('basin', dil)} tur="ikincil" ikon="gazete">{m.basinKiti}</Buton>
-        <a class="btn-ucuncul" href={`mailto:${EPOSTA}`}>{EPOSTA}</a>
+        <Buton href={yol('basin', dil)} tur="ikincil">{m.basinKiti}</Buton>
       </section>
       <section aria-labelledby="k-genel">
         <h2 id="k-genel">{I.genelB}</h2>
@@ -59,10 +63,5 @@ const I = {
         <a class="btn-ucuncul" href={`mailto:${EPOSTA}`}>{EPOSTA}</a>
       </section>
     </div>
-    <section class="bolum duz-metin" aria-labelledby="ekle">
-      <h2 id="ekle">{I.ekleB}</h2>
-      <ul>{I.ekle.map((e) => <li>{e}</li>)}</ul>
-      <p>{I.uyari}</p>
-    </section>
   </div>
 </Temel>

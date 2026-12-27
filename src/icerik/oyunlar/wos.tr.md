@@ -2,27 +2,21 @@
 kimlik: wos
 dil: tr
 ad: War of Sultan
-vitrinde: true
 sira: 1
-tur: Gerçek zamanlı kart düellosu
+tur: Gerçek zamanlı kart savaşı
+etiketTur: Kart savaşı
 genre: [Strateji, Kart oyunu, Kule savunma]
-kisaAciklama: Gerçek zamanlı 1'e 1 kart düellosu; kartını oyna, bir askerini seç ve onu kendin yönet.
+slogan: Kartını oyna. Komutayı al.
+anlat: "Gerçek zamanlı kart savaşı. Bir askerine dokun, onu sanal çubukla kendin yönet ve üç dakikada rakibin kulelerini yık."
 h1: Kartını oyna. Komutayı al.
-giris: "War of Sultan, gerçek zamanlı kart düellosu türünde bir iOS oyunudur; kartlarınla birliklerini sahaya indirir, içlerinden birini seçip kendin yönetirsin. Üç dakikalık maçlarda amaç, nehrin karşı yakasındaki kuleleri yıkmaktır."
-kartAciklama: "Kartını oyna, bir askerini seç ve onu kendin yönet. Üç dakikalık maçlarda rakibin kulelerini yık."
-maddeler:
-  - "1'e 1, üç dakikalık gerçek zamanlı maçlar"
-  - "Seçtiğin askeri sanal çubukla yönet, VUR ile saldır"
-  - "8 kartlık desteni kur; nehir, köprü ve altı kule"
-appStoreId: "6841590605"
-appStoreUrl: https://apps.apple.com/app/id6841590605
+h1Tur: "War of Sultan: iPhone için gerçek zamanlı kart savaşı oyunu"
+giris: "War of Sultan, iPhone için gerçek zamanlı bir kart savaşı oyunudur. Kartlarınla birliklerini sahaya indirir, içlerinden birini seçip kendin yönetirsin. Üç dakikalık maçlarda amaç, nehrin karşı yakasındaki kuleleri yıkmaktır."
 yas: "9+"
-cikis: "2026-12-01"
-cikisMetin: 1 Aralık 2026
+magaza: { id: "6841590605", url: "https://apps.apple.com/app/id6841590605", cikis: "2026-12-01", cikisMetin: "1 Aralık 2026" }
 baglanti: Oynamak için internet bağlantısı gerekir
-renk: "#3DB5AC"
 kartGorsel: ../../gorsel/wos/kart.webp
-kartAlt: "War of Sultan savaş alanı: nehrin iki yakasında turkuaz ve kırmızı kuleler, köprüde çarpışan birlikler, suda bir mavna"
+kartAlt: "War of Sultan savaş alanı: köprüde çarpışan askerler, nehrin iki yakasında turkuaz ve kırmızı çadırlı kuleler"
+maketAlt: "War of Sultan maketi: ortasından nehir geçen meydan, taş köprü, dört kule ve suda kürekli bir gemi"
 adimlar:
   - baslik: Kartını oyna
     metin: Elindeki karttan bir birliği sahaya indir; birliklerin yürür ve kendi başına savaşır.
@@ -33,8 +27,8 @@ adimlar:
 oneCikanlar:
   - baslik: Kontrol sende
     metin: Aynı anda tek bir askeri yönetirsin. Komutandaki birlik yüzde 20 daha hızlı yürür ve yüzde 20 daha fazla hasar verir; seçmediğin birlikler savaşı sürdürür. Kimi, ne zaman eline alacağın maçın asıl kararıdır.
-    gorsel: ../../gorsel/wos/ekran/tr/4_zafer.webp
-    alt: "Maç sonu ekranı: zafer ve Kontrolün özeti; Akıncı 3 kez kontrol edilmiş, kontrolde 806 hasar, 8/10 VUR isabeti"
+    gorsel: ../../gorsel/wos/ekran/tr/1_komuta.webp
+    alt: "Savaş ekranı: seçili Yeniçeri sanal çubukla yönetiliyor, sağda VUR düğmesi"
   - baslik: Nehir, köprü, altı kule
     metin: Her tarafın iki yan kulesi ve bir ana kulesi vardır; iki yakayı köprüler bağlar. Mavna köprüyü değil suyu kullanır ve kuleleri nehirden döver. Son 60 saniyede erzak iki kat hızlı dolar.
     gorsel: ../../gorsel/wos/ekran/tr/2_mavna_kart.webp
