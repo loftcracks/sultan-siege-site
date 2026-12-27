@@ -7,6 +7,12 @@ export const KOK = process.cwd();
 export const arg = (ad, varsayilan) => { const i = process.argv.indexOf(ad); return i > 0 ? process.argv[i + 1] : varsayilan; };
 export const DIST = path.resolve(arg('--dist', 'dist'));
 
+/** Bilinen altyapı HTML'leri: site sayfası değildir (rota tablosunda, haritada, menüde yok), HTML/SEO ve buton
+ *  denetimine girmez. Varlığını ve içeriğini URL kapısı bayt bayt denetler. Yol -> beklenen içerik. */
+export const DOGRULAMA_DOSYALARI = {
+  '/googlec557dd08f56a62af.html': 'google-site-verification: googlec557dd08f56a62af.html',
+};
+
 export function htmlDosyalari(dist = DIST) {
   const out = [];
   const gez = (d) => {
@@ -14,7 +20,7 @@ export function htmlDosyalari(dist = DIST) {
       const p = path.join(d, ad);
       const st = fs.lstatSync(p);
       if (st.isDirectory()) gez(p);
-      else if (ad.endsWith('.html')) out.push(p);
+      else if (ad.endsWith('.html') && !(siteYolu(p, dist) in DOGRULAMA_DOSYALARI)) out.push(p);
     }
   };
   gez(dist);

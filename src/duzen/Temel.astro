@@ -1,11 +1,17 @@
 ---
 // Sayfa iskeleti. Tek harici CSS; satır içi stil/betik yok (CSP style-src 'self'). Yalnız ana sayfada davet.js (harici).
+// Metin sayfalarında (kendiUstu = false) kırıntı kısa bir kesim altlığı şeridinde durur; ana sayfa ve oyun sayfaları
+// kendi üst bölümünü çizer.
 import '../stil/site.css';
-import fontLatin from '../font/manrope-latin.woff2?url';
-import fontLatinExt from '../font/manrope-latin-ext.woff2?url';
+import govdeLatin from '../font/manrope-latin.woff2?url';
+import govdeLatinExt from '../font/manrope-latin-ext.woff2?url';
+import baslikLatin from '../font/barlow-semi-condensed-latin-800-italic.woff2?url';
+import baslikLatinExt from '../font/barlow-semi-condensed-latin-ext-800-italic.woff2?url';
+import arapca from '../font/cairo-arabic.woff2?url';
 import SeoBas from '../bilesenler/SeoBas.astro';
 import Baslik from '../bilesenler/Baslik.astro';
 import AltBilgi from '../bilesenler/AltBilgi.astro';
+import Kesit from '../bilesenler/Kesit.astro';
 import Kirinti from '../bilesenler/Kirinti.astro';
 import JsonLd from '../bilesenler/JsonLd.astro';
 import { surumlu } from '../lib/surum';
@@ -13,6 +19,7 @@ import { organizasyon, webSitesi, webSayfasi, kirintiListesi } from '../lib/sema
 import { t } from '../i18n';
 import type { Dil, Rota } from '../rotalar';
 
+interface OnYukleme { srcset: string; sizes: string; type: string; media?: string; }
 interface Props {
   dil: Dil;
   rota?: Rota;
@@ -22,17 +29,23 @@ interface Props {
   appId?: string;
   ekSema?: Record<string, unknown>[];
   davet?: boolean;
-  onYukle?: { srcset: string; sizes: string; type: string };
+  onYukle?: OnYukleme[];
   noindex?: boolean;
-  kirintiYok?: boolean;
+  kendiUstu?: boolean;
 }
-const { dil, rota, og, appId, ekSema = [], davet = false, onYukle, noindex = false, kirintiYok = false } = Astro.props;
-const baslik = Astro.props.baslik ?? rota!.baslik[dil];
-const aciklama = Astro.props.aciklama ?? rota!.aciklama[dil];
+const { dil, rota, og, appId, ekSema = [], davet = false, onYukle = [], noindex = false, kendiUstu = false } = Astro.props;
+const baslik = Astro.props.baslik ?? rota!.baslik[dil]!;
+const aciklama = Astro.props.aciklama ?? rota!.aciklama[dil]!;
 const ogVarsayilan = {
   yol: '/og/studyo.jpg',
-  alt: dil === 'tr' ? 'Sultan Siege Studio kale ikonu; arkada War of Sultan savaş alanı ve Banners & Sails limanı' : 'Sultan Siege Studio castle icon over the War of Sultan battlefield and a Banners & Sails harbor',
+  alt: {
+    tr: 'Kesim altlığı serili bir masada üç maket: nehirli savaş alanı, liman şehri ve içinde dron uçan oturma odası',
+    en: 'Three models on a cutting mat: a battlefield with a river, a harbor city and a living room with a flying drone',
+    ar: 'ثلاثة مجسّمات على طاولة: ساحة قتال يشقها نهر، ومدينة ميناء، وغرفة جلوس تحلّق فيها طائرة درون',
+  }[dil],
 };
+// Latin-ext yalnız Türkçede ilk ekranda gerekir (ş, ğ, İ); Arapça sayfa Cairo'yu ve oyun adları için Latin'i yükler.
+const yaziTipleri = [baslikLatin, govdeLatin, ...(dil === 'tr' ? [baslikLatinExt, govdeLatinExt] : dil === 'ar' ? [arapca] : [])];
 const grafik: Record<string, unknown>[] = [organizasyon(), webSitesi()];
 if (rota) {
   grafik.push(webSayfasi(rota, dil));
@@ -42,29 +55,28 @@ if (rota) {
 grafik.push(...ekSema);
 ---
 <!doctype html>
-<html lang={dil}>
+<html lang={dil} dir={dil === 'ar' ? 'rtl' : undefined}>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <SeoBas rota={rota} dil={dil} baslik={baslik} aciklama={aciklama} og={og ?? ogVarsayilan} appId={appId} noindex={noindex} />
-<meta name="theme-color" content="#0E131A" />
-<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#0B2829" />
+<meta name="color-scheme" content="light" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <link rel="icon" href={surumlu('/favicon.ico')} sizes="48x48" />
 <link rel="icon" type="image/png" sizes="32x32" href={surumlu('/gorsel/favicon-32.png')} />
 <link rel="icon" type="image/png" sizes="16x16" href={surumlu('/gorsel/favicon-16.png')} />
 <link rel="apple-touch-icon" sizes="180x180" href={surumlu('/apple-touch-icon.png')} />
 <link rel="manifest" href={surumlu('/site.webmanifest')} />
-<link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin />
-<link rel="preload" href={fontLatinExt} as="font" type="font/woff2" crossorigin />
-{onYukle && <link rel="preload" as="image" imagesrcset={onYukle.srcset} imagesizes={onYukle.sizes} type={onYukle.type} fetchpriority="high" />}
+{yaziTipleri.map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
+{onYukle.map((g) => <link rel="preload" as="image" imagesrcset={g.srcset} imagesizes={g.sizes} type={g.type} media={g.media} fetchpriority="high" />)}
 <JsonLd veri={{ '@context': 'https://schema.org', '@graph': grafik }} />
 </head>
 <body>
 <a class="atla" href="#icerik">{t(dil).atla}</a>
 <Baslik dil={dil} rota={rota} />
 <main id="icerik" tabindex="-1">
-  {rota && !kirintiYok && <Kirinti rota={rota} dil={dil} />}
+  {!kendiUstu && <div class="mat-serit">{rota && <Kirinti rota={rota} dil={dil} />}<Kesit ustten="mat" /></div>}
   <slot />
 </main>
 <AltBilgi dil={dil} />

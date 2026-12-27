@@ -3,27 +3,21 @@ kimlik: bs
 dil: tr
 ad: Banners & Sails
 altAd: İskele Sancak
-vitrinde: true
 sira: 2
 tur: Şehir kurma ve akın
+etiketTur: Şehir kurma ve akın
 genre: [Strateji, Şehir kurma, Simülasyon]
-kisaAciklama: Boğaz kıyısında liman şehrini kur, filonu topla, karadan ve denizden rakip şehirlere akın et.
+slogan: Şehrini kur, kıyıdan akın et.
+anlat: "Şehir kurma ve deniz akını. Gemilerin kıyıyı döverken askerlerin karaya çıkar. Osmanlı, Roma, Viking ya da Çin: medeniyetini sen seç."
 h1: Şehrini kur, filonu topla, kıyıdan akın et.
-giris: "Banners & Sails (İskele Sancak), şehir kurma ve akın türünde bir iOS oyunudur; boğaz kıyısında bir liman şehri kurar, ordunu ve filonu büyütür, rakip şehirlere karadan ve denizden saldırırsın. Gemilerin kıyıyı döverken askerlerin karaya çıkar ve surları açar."
-kartAciklama: "Liman şehrini kur, filonu topla, karadan ve denizden rakip şehirlere akın et."
-maddeler:
-  - "Osmanlı, Roma, Viking ya da Çin: dört medeniyet"
-  - "Boğaz kıyısında liman şehrini kur ve büyüt"
-  - "Karadan ve denizden rakip şehirlere akın et"
-appStoreId: "6837544504"
-appStoreUrl: https://apps.apple.com/app/id6837544504
+h1Tur: "İskele Sancak (Banners & Sails): iPhone için şehir kurma ve akın oyunu"
+giris: "İskele Sancak, uluslararası adıyla Banners & Sails, iPhone için şehir kurma ve akın oyunudur. Boğaz kıyısında bir liman şehri kurar, ordunu ve filonu büyütür, rakip şehirlere karadan ve denizden saldırırsın. Gemilerin kıyıyı döverken askerlerin karaya çıkar ve surları açar."
 yas: "9+"
-cikis: "2026-12-04"
-cikisMetin: 4 Aralık 2026
+magaza: { id: "6837544504", url: "https://apps.apple.com/app/id6837544504", cikis: "2026-12-04", cikisMetin: "4 Aralık 2026" }
 baglanti: Oyunculara akın için internet bağlantısı gerekir
-renk: "#8C1C1F"
 kartGorsel: ../../gorsel/bs/kart.webp
-kartAlt: "Banners & Sails akını: kıyıya yanaşan yelkenli savaş gemileri, karaya çıkan askerler ve kiremit çatılı liman binaları"
+kartAlt: "Banners & Sails'de akın anı: kırmızı çizgili yelkenleriyle uzun gemiler kıyıya yanaşıyor, sahilde kiremit çatılı liman binaları"
+maketAlt: "Banners & Sails maketi: kıyıda kiremit çatılı bir liman şehri, açıkta kırmızı çizgili yelkenli gemiler"
 adimlar:
   - baslik: Medeniyetini seç
     metin: Osmanlı, Roma, Viking ya da Çin. Dördü de ücretsizdir; her birinin kendi mimarisi ve kendine özgü birlikleri vardır.

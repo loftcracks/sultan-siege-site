@@ -2,27 +2,21 @@
 kimlik: wos
 dil: en
 ad: War of Sultan
-vitrinde: true
 sira: 1
-tur: Real-time card duel
+tur: Real-time card battle
+etiketTur: Card battle
 genre: [Strategy, Card game, Tower defense]
-kisaAciklama: A real-time 1v1 card duel where you play a card, pick one soldier and lead it yourself.
+slogan: Play the card. Take command.
+anlat: "A real-time card battle. Tap one of your soldiers, steer it yourself with the joystick and bring down the enemy towers in three minutes."
 h1: Play the card. Take command.
-giris: "War of Sultan is a real-time card duel for iOS: you send troops onto the field with cards, then take direct control of one of them. Each match lasts three minutes, and the goal is to bring down the towers across the river."
-kartAciklama: "Play a card, pick one soldier and lead it yourself. Bring down your rival's towers in three-minute matches."
-maddeler:
-  - "Real-time 1v1 matches that last three minutes"
-  - "Steer the soldier you pick with a joystick, attack with STRIKE"
-  - "Build an 8-card deck; a river, bridges and six towers"
-appStoreId: "6841590605"
-appStoreUrl: https://apps.apple.com/app/id6841590605
+h1Tur: "War of Sultan: a real-time card battle game for iPhone"
+giris: "War of Sultan is a real-time card battle game for iPhone. You send troops onto the field with cards, then take direct control of one of them. Each match lasts three minutes, and the goal is to bring down the towers across the river."
 yas: "9+"
-cikis: "2026-12-01"
-cikisMetin: December 1, 2026
+magaza: { id: "6841590605", url: "https://apps.apple.com/app/id6841590605", cikis: "2026-12-01", cikisMetin: "December 1, 2026" }
 baglanti: An internet connection is required to play
-renk: "#3DB5AC"
 kartGorsel: ../../gorsel/wos/kart.webp
-kartAlt: "War of Sultan battlefield: turquoise and red towers on both banks of a river, troops clashing on the bridge, a barge on the water"
+kartAlt: "War of Sultan battlefield: soldiers clashing on the bridge, towers with turquoise and red tents on both banks of the river"
+maketAlt: "War of Sultan model: a battlefield split by a river, a stone bridge, four towers and an oared ship on the water"
 adimlar:
   - baslik: Play a card
     metin: Drop a unit from your hand onto the field. Your troops march and fight on their own.
@@ -33,8 +27,8 @@ adimlar:
 oneCikanlar:
   - baslik: You are in control
     metin: You lead one soldier at a time. A unit under your command moves 20% faster and deals 20% more damage, while the rest of your army keeps fighting. Who you pick up, and when, is the real decision of every match.
-    gorsel: ../../gorsel/wos/ekran/en/4_zafer.webp
-    alt: "End of match screen: victory and the Your command summary; Raider controlled 3 times, 806 damage while controlled, 8/10 STRIKE hits"
+    gorsel: ../../gorsel/wos/ekran/en/1_komuta.webp
+    alt: "Battle screen: a selected Janissary steered with the joystick, the STRIKE button on the right"
   - baslik: A river, bridges and six towers
     metin: Each side holds two side towers and a main tower, and bridges link the two banks. The Barge ignores the bridges, sails the river and shells towers from the water. In the last 60 seconds, Supplies refill twice as fast.
     gorsel: ../../gorsel/wos/ekran/en/2_mavna_kart.webp

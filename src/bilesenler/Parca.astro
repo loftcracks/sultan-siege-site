@@ -1,0 +1,27 @@
+---
+// Masadaki maket parçası + künye etiketi (ana sayfa ve oyun sayfalarının sonundaki "diğer oyunlar").
+import { Picture } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import type { ImageMetadata } from 'astro';
+import nehir from '../gorsel/maket/nehir.webp';
+import liman from '../gorsel/maket/liman.webp';
+import oda from '../gorsel/maket/oda.webp';
+import OyunIkonu from './OyunIkonu.astro';
+import { bag, type Dil } from '../rotalar';
+import { t } from '../i18n';
+interface Props { oyun: CollectionEntry<'oyunlar'>; dil: Dil; sizes: string; oncelik?: boolean; }
+const { oyun, dil, sizes, oncelik = false } = Astro.props;
+const d = oyun.data;
+const m = t(dil);
+const PARCA: Record<typeof d.kimlik, ImageMetadata> = { wos: nehir, bs: liman, tag: oda };
+const yukleme = oncelik ? 'eager' : 'lazy';
+---
+<li class="parca">
+  <a {...bag(d.kimlik, dil)}>
+    <Picture src={PARCA[d.kimlik]} alt={d.maketAlt} class="kara" formats={['avif', 'webp']} fallbackFormat="webp" widths={[320, 480, 640, 800, 1100, 1400]} sizes={sizes} loading={yukleme} decoding="async" />
+    <span class="kunye">
+      <OyunIkonu oyun={d.kimlik} boy={50} oncelik={oncelik} />
+      <span class="kunye-yazi"><b>{d.ad}</b><small><span>{d.etiketTur}</span><i aria-hidden="true"> · </i><span>{d.magaza ? m.magazada : m.yapimda}</span></small></span>
+    </span>
+  </a>
+</li>

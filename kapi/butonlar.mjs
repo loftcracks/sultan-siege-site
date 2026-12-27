@@ -1,4 +1,5 @@
-// KAPI 4 — Butonlar / dokunma / kontrast / taşma (K7, K8, K9). Playwright (Chromium), 390 ve 1440 px, TÜM sayfalar:
+// KAPI 4 — Butonlar / dokunma / kontrast / taşma (K7, K8, K9). Playwright (Chromium), 390 ve 1440 px, TÜM sayfalar
+// (taşma ayrıca 360, 768, 1024 ve 1920 px'te; telefonda üç maket ilk ekranda):
 //  - yatay kaydırma yok: documentElement.scrollWidth <= innerWidth (galeri yalnız kendi kapsayıcısında kayar)
 //  - etkileşimli öğeler (buton, rozet, menü, dil, alt bilgi, kırıntı, kart buton, içindekiler, indirme) >= 44×44 px;
 //    paragraf içi metin bağlantıları hariç (WCAG 2.5.8 istisnası)
@@ -16,19 +17,22 @@ const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const r = new Rapor('4 · Buton / dokunma / kontrast / taşma');
 const HEDEF = [
   'a.btn', '.btn-ucuncul', 'button', 'summary', 'a.rozet', '.dil a', '.ust nav a', '.marka', '.alt a', '.kirinti a',
-  'a.kart-buton', '.icindekiler a', '.indirmeler a', '.oyun-karti h3 a',
+  'a.kart-buton', '.icindekiler a', '.indirmeler a', '.parca a', '.yol a', '.buyuk-eposta',
 ].join(', ');
 
 const yollar = htmlDosyalari().map((d) => siteYolu(d));
 const { sunucu, taban } = await baslat(DIST);
 const tarayici = await chromium.launch();
 try {
+  // Ekran dışı bölümler content-visibility ile ertelenir; axe bunları "belirsiz" sayıp atlar. Ölçümden önce hepsi açılır.
+  const HEPSI_ACIK = { content: '*{content-visibility:visible!important}' };
   for (const genislik of [390, 1440]) {
     const bag = await tarayici.newContext({ viewport: { width: genislik, height: genislik === 390 ? 844 : 900 }, deviceScaleFactor: 1 });
     const sayfa = await bag.newPage();
     let olculen = 0;
     for (const yol of yollar) {
       await sayfa.goto(taban + yol, { waitUntil: 'load' });
+      await sayfa.addStyleTag(HEPSI_ACIK);
       // taşma
       const tasma = await sayfa.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }));
       r.dene(tasma.sw <= tasma.iw, `${genislik}px ${yol}: yatay taşma (scrollWidth ${tasma.sw} > ${tasma.iw})`);
@@ -82,7 +86,7 @@ try {
     }
 
     // odak halkası (Tab), temsilî sayfalar
-    for (const yol of ['/', '/war-of-sultan/', '/banners-and-sails/en/', '/war-of-sultan/gizlilik/', '/basin/']) {
+    for (const yol of ['/', '/ar/', '/war-of-sultan/', '/banners-and-sails/en/', '/tagstorm/', '/war-of-sultan/gizlilik/', '/basin/']) {
       await sayfa.goto(taban + yol, { waitUntil: 'load' });
       for (let i = 0; i < 30; i++) {
         await sayfa.keyboard.press('Tab');
@@ -92,7 +96,7 @@ try {
           const st = getComputedStyle(el);
           const renk = (c) => (c.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
           const lum = ([R, G, B]) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(R) + 0.7152 * f(G) + 0.0722 * f(B); };
-          let zemin = 'rgb(14, 19, 26)';
+          let zemin = 'rgb(255, 253, 247)';
           for (let p = el.parentElement; p; p = p.parentElement) { const b = getComputedStyle(p).backgroundColor; if (b && !/rgba\(.*, 0\)|transparent/.test(b)) { zemin = b; break; } }
           const a = lum(renk(st.outlineColor)); const b = lum(renk(zemin));
           const oran = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
@@ -104,6 +108,15 @@ try {
       }
     }
 
+    // telefonun ilk ekranında üç oyunun üçü de görünür
+    if (genislik === 390) {
+      for (const yol of ['/', '/en/', '/ar/']) {
+        await sayfa.goto(taban + yol, { waitUntil: 'load' });
+        const altlar = await sayfa.evaluate(() => [...document.querySelectorAll('.masa .parca')].map((p) => p.getBoundingClientRect().bottom));
+        r.dene(altlar.length === 3 && altlar.every((b) => b <= 844), `390px ${yol}: üç maket ilk ekrana sığmıyor (${altlar.map((b) => b.toFixed(0)).join(',')})`);
+      }
+    }
+
     // geçiş süresi + azaltılmış hareket
     await sayfa.goto(taban + '/', { waitUntil: 'load' });
     const sure = await sayfa.evaluate(() => [...document.querySelectorAll('.btn, .kart-buton, a')].map((e) => Math.max(...getComputedStyle(e).transitionDuration.split(',').map((s) => parseFloat(s) * (s.includes('ms') ? 1 : 1000)))));
@@ -112,7 +125,22 @@ try {
     await sayfa.goto(taban + '/', { waitUntil: 'load' });
     const sure0 = await sayfa.evaluate(() => [...document.querySelectorAll('.btn, .kart-buton')].map((e) => parseFloat(getComputedStyle(e).transitionDuration)));
     r.dene(sure0.every((s) => s === 0), `${genislik}px reduced-motion altında geçiş 0 değil`);
+    const hareket = await sayfa.evaluate(() => [...document.querySelectorAll('.isin path, .kara')].filter((e) => { const s = getComputedStyle(e); return s.animationName !== 'none' || parseFloat(s.transitionDuration) > 0; }).length);
+    r.dene(hareket === 0, `${genislik}px reduced-motion altında ${hareket} öğe hareketli`);
     await bag.close();
+  }
+  // ara genişliklerde yalnız taşma + maket etiketlerinin kırpılmaması (masa overflow:hidden olduğu için taşma ölçümü görmez)
+  for (const genislik of [360, 768, 1024, 1920]) {
+    const sayfa = await tarayici.newPage({ viewport: { width: genislik, height: 900 } });
+    for (const yol of yollar) {
+      await sayfa.goto(taban + yol, { waitUntil: 'load' });
+      await sayfa.addStyleTag(HEPSI_ACIK);
+      const sw = await sayfa.evaluate(() => document.documentElement.scrollWidth);
+      r.dene(sw <= genislik, `${genislik}px ${yol}: yatay taşma (scrollWidth ${sw})`);
+      const kirpik = await sayfa.evaluate(() => [...document.querySelectorAll('.kunye')].map((e) => e.getBoundingClientRect()).filter((k) => k.left < 0 || k.right > innerWidth).length);
+      r.dene(kirpik === 0, `${genislik}px ${yol}: ${kirpik} maket etiketi ekranın dışına taşıyor`);
+    }
+    await sayfa.close();
   }
 } finally {
   await tarayici.close();

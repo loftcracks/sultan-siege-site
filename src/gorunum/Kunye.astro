@@ -2,7 +2,7 @@
 // Yasal: künye (kişi adı YOK; veri sorumlusu satırı oyunların gizlilik/koşullar metinlerinde kalır), site gizlilik notu
 // (§13: Cloudflare'in anonim ölçümü açıkça yazılır; "çerez/izleyici yok" iddiası YAZILMAZ), tüm yasal sayfalar, lisans.
 import Temel from '../duzen/Temel.astro';
-import { EPOSTA, OYUN_AD, SAYFA_AD, YASAL_SAYFALAR, yol, yasalKimlik, type Dil, type Oyun, type Rota } from '../rotalar';
+import { EPOSTA, OYUN_AD, SAYFA_AD, YASAL_SAYFALAR, yol, yasalKimlik, type Dil, type Rota, type YasalOyun } from '../rotalar';
 interface Props { rota: Rota; dil: Dil; }
 const { rota, dil } = Astro.props;
 const I = {
@@ -22,9 +22,9 @@ const I = {
     eski: 'Fatih Wars ve War of Sultan metinlerini birlikte taşıyan eski adresler:',
     guvenlikB: 'Güvenlik bildirimi',
     guvenlik: 'Bir güvenlik açığı bildirmek için iletişim bilgisi:',
-    lisansB: 'Yazı tipi lisansı',
-    lisans: 'Bu site Manrope yazı tipini kullanır (The Manrope Project Authors, SIL Open Font License 1.1).',
-    lisansMetni: 'Lisans metni',
+    lisansB: 'Yazı tipi lisansları',
+    lisans: 'Bu site üç açık kaynaklı yazı tipi kullanır; üçü de SIL Open Font License 1.1 ile dağıtılır.',
+    lisansMetni: 'lisans metni',
   },
   en: {
     h1: 'Legal information',
@@ -42,12 +42,18 @@ const I = {
     eski: 'Legacy addresses that carry the Fatih Wars and War of Sultan texts together:',
     guvenlikB: 'Security contact',
     guvenlik: 'Contact details for reporting a security issue:',
-    lisansB: 'Typeface license',
-    lisans: 'This site uses the Manrope typeface (The Manrope Project Authors, SIL Open Font License 1.1).',
-    lisansMetni: 'License text',
+    lisansB: 'Typeface licenses',
+    lisans: 'This site uses three open source typefaces, all distributed under the SIL Open Font License 1.1.',
+    lisansMetni: 'license text',
   },
-}[dil];
-const oyunlar: Oyun[] = ['wos', 'bs', 'fw'];
+}[dil as 'tr' | 'en'];
+const oyunlar: YasalOyun[] = ['wos', 'bs', 'fw'];
+// Yazı tiplerinin hepsi SIL Open Font License 1.1; lisans metinleri public/font/ altında aynen durur.
+const YAZI_TIPLERI = [
+  { ad: 'Manrope', sahip: 'The Manrope Project Authors', dosya: '/font/OFL-Manrope.txt' },
+  { ad: 'Barlow Semi Condensed', sahip: 'The Barlow Project Authors', dosya: '/font/OFL-Barlow.txt' },
+  { ad: 'Cairo', sahip: 'The Cairo Project Authors', dosya: '/font/OFL-Cairo.txt' },
+];
 ---
 <Temel dil={dil} rota={rota}>
   <div class="ic">
@@ -55,7 +61,7 @@ const oyunlar: Oyun[] = ['wos', 'bs', 'fw'];
       <h1>{I.h1}</h1>
       <p class="giris">{I.giris}</p>
     </div>
-    <div class="duz-metin">
+    <div class="duz-metin cizgili">
       <section aria-labelledby="kunye">
         <h2 id="kunye">{I.kunyeB}</h2>
         <p>Sultan Siege Studio <span aria-hidden="true">·</span> Türkiye <span aria-hidden="true">·</span> <a href={`mailto:${EPOSTA}`}>{EPOSTA}</a></p>
@@ -69,12 +75,12 @@ const oyunlar: Oyun[] = ['wos', 'bs', 'fw'];
         {oyunlar.map((o) => (
           <>
             <h3>{OYUN_AD[o]}</h3>
-            <ul>{YASAL_SAYFALAR.map((s) => <li><a class="btn-ucuncul" href={yol(yasalKimlik(o, s), dil)}>{SAYFA_AD[s][dil]}</a></li>)}</ul>
+            <ul class="bag-listesi">{YASAL_SAYFALAR.map((s) => <li><a class="btn-ucuncul" href={yol(yasalKimlik(o, s), dil)}>{SAYFA_AD[s][dil]}</a></li>)}</ul>
           </>
         ))}
         <h3>{I.eskiB}</h3>
         <p>{I.eski}</p>
-        <ul>{YASAL_SAYFALAR.map((s) => <li><a class="btn-ucuncul" href={yol(`ortak-${s}`, dil)}>{SAYFA_AD[s][dil]}</a></li>)}</ul>
+        <ul class="bag-listesi">{YASAL_SAYFALAR.map((s) => <li><a class="btn-ucuncul" href={yol(`ortak-${s}`, dil)}>{SAYFA_AD[s][dil]}</a></li>)}</ul>
       </section>
       <section aria-labelledby="guvenlik">
         <h2 id="guvenlik">{I.guvenlikB}</h2>
@@ -82,7 +88,8 @@ const oyunlar: Oyun[] = ['wos', 'bs', 'fw'];
       </section>
       <section aria-labelledby="lisans">
         <h2 id="lisans">{I.lisansB}</h2>
-        <p>{I.lisans} <a href="/font/OFL-Manrope.txt">{I.lisansMetni}</a></p>
+        <p>{I.lisans}</p>
+        <ul>{YAZI_TIPLERI.map((y) => <li>{y.ad} ({y.sahip}): <a href={y.dosya}>{I.lisansMetni}</a></li>)}</ul>
       </section>
     </div>
   </div>

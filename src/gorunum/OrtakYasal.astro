@@ -4,13 +4,13 @@
 import Temel from '../duzen/Temel.astro';
 import YasalMetin from '../bilesenler/YasalMetin.astro';
 import { yasalGovde, basliklariIndir } from '../lib/yasal.mjs';
-import { ORTAK_SIRA, OYUN_AD, OYUN_SLUG, SAYFA_AD, yol, yasalKimlik, type Dil, type Oyun, type Rota } from '../rotalar';
+import { ORTAK_SIRA, OYUN_AD, OYUN_SLUG, SAYFA_AD, yol, yasalKimlik, type Dil, type Rota, type YasalOyun } from '../rotalar';
 import { t } from '../i18n';
 interface Props { rota: Rota; dil: Dil; }
 const { rota, dil } = Astro.props;
 const m = t(dil);
 const sayfa = rota.sayfa!;
-const secim: Oyun[] = ['fw', 'wos', 'bs'];
+const secim: YasalOyun[] = ['fw', 'wos', 'bs'];
 ---
 <Temel dil={dil} rota={rota}>
   <div class="ic yasal-duzen yasal-tek">
@@ -28,7 +28,7 @@ const secim: Oyun[] = ['fw', 'wos', 'bs'];
       {ORTAK_SIRA.map((o) => (
         <section class="oyun-bolum" id={OYUN_SLUG[o]} aria-labelledby={`${OYUN_SLUG[o]}-ad`}>
           <h2 id={`${OYUN_SLUG[o]}-ad`}>{OYUN_AD[o]}</h2>
-          <p><a class="btn-ucuncul" href={yol(yasalKimlik(o, sayfa), dil)}>{m.yalnizBuOyun}</a></p>
+          <p class="yalniz-bu"><a class="btn-ucuncul" href={yol(yasalKimlik(o, sayfa), dil)}>{m.yalnizBuOyun}</a></p>
           <YasalMetin oyun={o} sayfa={sayfa} dil={dil} html={basliklariIndir(yasalGovde(o, sayfa, dil))} />
         </section>
       ))}

@@ -1,0 +1,37 @@
+---
+// iPhone uygulamaları (üçü de yapım aşamasında): ana sayfa ve stüdyo sayfası aynı metni kullanır. Ayrı sayfa açılmaz.
+import { Picture } from 'astro:assets';
+import fellow from '../gorsel/uygulama/fellow.png';
+import hyper from '../gorsel/uygulama/hyper.png';
+import cut from '../gorsel/uygulama/cut.png';
+import type { Dil } from '../rotalar';
+interface Props { dil: Dil; }
+const UYGULAMALAR = [
+  {
+    ad: 'My ADHD Fellow', ikon: fellow,
+    metin: {
+      tr: "DEHB'li yetişkinler için sakin bir akış: bir söz, bir nefes, küçük bir adım.",
+      en: 'A calm feed for adults with ADHD: a saying, a breath, one small step.',
+      ar: 'موجز هادئ للبالغين الذين لديهم اضطراب فرط الحركة وتشتت الانتباه: عبارة، ونَفَس، وخطوة صغيرة.',
+    },
+  },
+  {
+    ad: 'HyperVideos', ikon: hyper,
+    metin: { tr: 'İşletmen için hazır video şablonları.', en: 'Ready-made video templates for your business.', ar: 'قوالب فيديو جاهزة لنشاطك التجاري.' },
+  },
+  {
+    ad: 'Videocutlord', ikon: cut,
+    metin: { tr: "iPhone'unda çevrimdışı çalışan video editörü.", en: 'A video editor that works offline on your iPhone.', ar: 'محرر فيديو يعمل على الآيفون من دون اتصال بالإنترنت.' },
+  },
+];
+const { dil } = Astro.props;
+---
+<ul class="uygulamalar">
+  {UYGULAMALAR.map((u) => (
+    <li>
+      <Picture src={u.ikon} alt="" data-sus formats={['avif', 'webp']} fallbackFormat="webp" widths={[84, 168, 252]} sizes="84px" loading="lazy" decoding="async" />
+      <h3>{u.ad}</h3>
+      <p>{u.metin[dil]}</p>
+    </li>
+  ))}
+</ul>

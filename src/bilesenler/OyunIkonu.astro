@@ -1,0 +1,11 @@
+---
+// Oyunun uygulama ikonu. Yanında oyunun adı yazdığı için süstür (alt="" + data-sus).
+import { Picture } from 'astro:assets';
+import wos from '../gorsel/wos/ikon.png';
+import bs from '../gorsel/bs/ikon.png';
+import tag from '../gorsel/tag/ikon.png';
+interface Props { oyun: 'wos' | 'bs' | 'tag'; boy: number; oncelik?: boolean; }
+const { oyun, boy, oncelik = false } = Astro.props;
+const IKON = { wos, bs, tag };
+---
+<Picture src={IKON[oyun]} alt="" data-sus class="oyun-ikonu" formats={['avif', 'webp']} fallbackFormat="webp" widths={[boy, boy * 2, boy * 3]} sizes={`${boy}px`} loading={oncelik ? 'eager' : 'lazy'} decoding="async" />

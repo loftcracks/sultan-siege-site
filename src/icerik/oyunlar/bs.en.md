@@ -2,27 +2,21 @@
 kimlik: bs
 dil: en
 ad: Banners & Sails
-vitrinde: true
 sira: 2
-tur: City building and raids
+tur: City building and naval raids
+etiketTur: City building and raids
 genre: [Strategy, City builder, Simulation]
-kisaAciklama: Build a harbor city on a strait, raise a fleet and raid rival cities by land and sea.
+slogan: Build your city. Raid from the sea.
+anlat: "City building and naval raids. Your ships shell the shore while your troops land. Ottomans, Romans, Vikings or Chinese: you pick the civilization."
 h1: Build the harbor, raise the fleet, raid from the sea.
-giris: "Banners & Sails is a city-building and raiding game for iOS: you build a harbor city on a strait, grow an army and a fleet, and attack rival cities by land and sea. Your warships shell the shore while your troops land and break the walls."
-kartAciklama: "Build your harbor city, raise a fleet and raid rival cities by land and sea."
-maddeler:
-  - "Ottomans, Romans, Vikings or Chinese: four civilizations"
-  - "Build and grow a harbor city on a strait"
-  - "Raid rival cities by land and by sea"
-appStoreId: "6837544504"
-appStoreUrl: https://apps.apple.com/app/id6837544504
+h1Tur: "Banners & Sails: a naval city builder and raid game for iPhone"
+giris: "Banners & Sails is a naval city builder and raid game for iPhone. You build a harbor city on a strait, grow an army and a fleet, and attack rival cities by land and sea. Your warships shell the shore while your troops land and break the walls."
 yas: "9+"
-cikis: "2026-12-04"
-cikisMetin: December 4, 2026
+magaza: { id: "6837544504", url: "https://apps.apple.com/app/id6837544504", cikis: "2026-12-04", cikisMetin: "December 4, 2026" }
 baglanti: An internet connection is required to raid other players
-renk: "#8C1C1F"
 kartGorsel: ../../gorsel/bs/kart.webp
-kartAlt: "A Banners & Sails raid: sailing warships closing on the shore, troops landing and terracotta-roofed harbor buildings"
+kartAlt: "A Banners & Sails raid: longships with red-striped sails close in on a shore lined with tile-roofed harbor buildings"
+maketAlt: "Banners & Sails model: a tile-roofed harbor city on the shore and ships with red-striped sails offshore"
 adimlar:
   - baslik: Pick a civilization
     metin: Ottomans, Romans, Vikings or Chinese. All four are free, each with its own architecture and unique troops.

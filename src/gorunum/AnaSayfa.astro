@@ -1,111 +1,115 @@
 ---
-import { Picture, getImage } from 'astro:assets';
+// Ana sayfa: maketçi masası. Her oyun bir yerin savaşıdır; masada üç maket durur, altındaki bölümler o yerin zeminidir.
+import { getImage } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Temel from '../duzen/Temel.astro';
-import Buton from '../bilesenler/Buton.astro';
-import OyunKarti from '../bilesenler/OyunKarti.astro';
-import Ikon from '../bilesenler/Ikon.astro';
-import kahraman from '../gorsel/kahraman.webp';
-import { EPOSTA, yol, type Dil, type Rota } from '../rotalar';
+import Kesit from '../bilesenler/Kesit.astro';
+import OyunBolumu from '../bilesenler/OyunBolumu.astro';
+import Parca from '../bilesenler/Parca.astro';
+import UygulamaListesi from '../bilesenler/UygulamaListesi.astro';
+import zemin from '../gorsel/maket/zemin.webp';
+import zeminDik from '../gorsel/maket/zemin_dik.webp';
+import { oyunListesi } from '../lib/sema';
+import { EPOSTA, bag, type Dil, type Rota } from '../rotalar';
 import { t } from '../i18n';
 interface Props { rota: Rota; dil: Dil; }
 const { rota, dil } = Astro.props;
 const m = t(dil);
-const oyunlar = (await getCollection('oyunlar', (o) => o.data.dil === dil && o.data.vitrinde)).sort((a, b) => a.data.sira - b.data.sira);
+const oyunlar = (await getCollection('oyunlar', (o) => o.data.dil === dil)).sort((a, b) => a.data.sira - b.data.sira);
 
-// LCP görseli: Picture'ın AVIF kaynağıyla aynı dönüşüm -> önyükleme bağlantısı aynı dosyaları ister.
-const KAHRAMAN_GENISLIK = [480, 768, 1200, 1600, 2400];
-const KAHRAMAN_SIZES = '100vw';
-const onYukleme = await getImage({ src: kahraman, format: 'avif', widths: KAHRAMAN_GENISLIK });
-const onYukle = { srcset: onYukleme.srcSet.attribute, sizes: KAHRAMAN_SIZES, type: 'image/avif' };
+// Masa zemini: telefonda dar kesit (sanat yönü). Önyükleme bağlantıları <picture> kaynaklarıyla aynı dosyaları ister.
+const DAR = '(max-width: 760px)';
+const GENIS = '(min-width: 760.02px)';
+const kaynak = async (src: ImageMetadata, format: 'avif' | 'webp', widths: number[]) => (await getImage({ src, format, widths })).srcSet.attribute;
+const GENIS_W = [960, 1440, 1672];
+const DAR_W = [420, 640];
+const [dikAvif, dikWebp, enAvif, enWebp] = await Promise.all([
+  kaynak(zeminDik, 'avif', DAR_W), kaynak(zeminDik, 'webp', DAR_W), kaynak(zemin, 'avif', GENIS_W), kaynak(zemin, 'webp', GENIS_W),
+]);
+const zeminYedek = await getImage({ src: zemin, format: 'webp', width: 1440 });
+const onYukle = [
+  { srcset: dikAvif, sizes: '100vw', type: 'image/avif', media: DAR },
+  { srcset: enAvif, sizes: '100vw', type: 'image/avif', media: GENIS },
+];
+const PARCA_SIZES = '(max-width: 760px) 58vw, (max-width: 1720px) 36vw, 620px';
 
-const ICERIK = {
+const I = {
   tr: {
-    h1: 'Tarihten ilham alan mobil strateji oyunları',
-    giris: 'Sultan Siege Studio, kuşatmayı, denizi ve komutayı oyun kuralına dönüştüren iOS strateji oyunları yapar.',
-    gor: 'Oyunları gör', tani: 'Stüdyoyu tanı',
-    kahramanAlt: 'Solda War of Sultan savaş alanı: nehir, köprü ve kuleler; sağda Banners & Sails limanı: yelkenli savaş gemileri ve kıyı binaları',
-    oyunlarimiz: 'Oyunlarımız',
-    oyunlarAlt: 'İki oyun, iki ayrı strateji: biri üç dakikalık bir düello, diğeri kıyıda büyüyen bir liman şehri.',
-    nasil: 'Nasıl oyun yapıyoruz',
-    ilkeler: [
-      { ikon: 'kale', baslik: 'Tarih, kural olur', metin: 'Dönemin silahları ve mimarisi oyun mekaniğine dönüşür.' },
-      { ikon: 'telefon', baslik: 'Dokunmatik için tasarlanır', metin: 'Kısa oturumlar ve dokunmatik ekran için tasarlanmış kontroller.' },
-      { ikon: 'goz', baslik: 'Okunur ekran', metin: 'Her birim ve kule bir bakışta seçilir.' },
-    ],
-    basinBaslik: 'Basın ve iletişim', basinMetin: 'Basın kiti, logolar ve ekran görüntüleri tek sayfada.',
+    h1: 'Nehirde, limanda, odanda.',
+    giris: 'Sultan Siege Studio, iPhone için savaş ve strateji oyunları yapar. Üç oyun, üç ayrı savaş alanı.',
+    uygGiris: 'iPhone için üç uygulama daha yapıyoruz. Üçü de yapım aşamasında.',
+    studyoB: 'Küçük stüdyo, büyük savaş alanları.',
+    studyo: "Sultan Siege Studio, Türkiye'de iPhone oyunları ve uygulamaları yapan bağımsız bir stüdyo. Kuralları, haritaları ve arayüzü kendimiz tasarlıyoruz.",
   },
   en: {
-    h1: 'Mobile strategy games inspired by history',
-    giris: 'Sultan Siege Studio makes iOS strategy games that turn sieges, sea power and command into game rules.',
-    gor: 'See the games', tani: 'Meet the studio',
-    kahramanAlt: 'Left, the War of Sultan battlefield with a river, a bridge and towers; right, a Banners & Sails harbor with sailing warships and shore buildings',
-    oyunlarimiz: 'Our games',
-    oyunlarAlt: 'Two games, two kinds of strategy: a three-minute duel and a harbor city that grows along the shore.',
-    nasil: 'How we make games',
-    ilkeler: [
-      { ikon: 'kale', baslik: 'History becomes rules', metin: 'The weapons and architecture of an era turn into game mechanics.' },
-      { ikon: 'telefon', baslik: 'Designed for touch', metin: 'Short sessions and controls built for a touch screen.' },
-      { ikon: 'goz', baslik: 'A screen you can read', metin: 'Every unit and tower stands out at a glance.' },
-    ],
-    basinBaslik: 'Press and contact', basinMetin: 'Press kit, logos and screenshots on one page.',
+    h1: 'The river. The harbor. Your room.',
+    giris: 'Sultan Siege Studio makes war and strategy games for iPhone. Three games, three battlefields.',
+    uygGiris: 'We are also making three apps for iPhone. All three are in development.',
+    studyoB: 'Small studio, big battlefields.',
+    studyo: 'Sultan Siege Studio is an independent studio in Türkiye making games and apps for iPhone. We design the rules, the maps and the interface ourselves.',
+  },
+  ar: {
+    h1: 'في النهر، في الميناء، في غرفتك.',
+    giris: 'يطوّر استوديو Sultan Siege Studio ألعاب حرب واستراتيجية للآيفون. ثلاث ألعاب، ثلاث ساحات قتال.',
+    uygGiris: 'نعمل أيضًا على ثلاثة تطبيقات للآيفون، وجميعها قيد التطوير.',
+    studyoB: 'استوديو صغير، وساحات قتال كبيرة.',
+    studyo: 'Sultan Siege Studio استوديو مستقل في تركيا يطوّر ألعابًا وتطبيقات للآيفون. نصمم القواعد والخرائط وواجهة اللعب بأنفسنا.',
   },
 }[dil];
+const USTTEN = ['mat', 'nehir', 'liman'] as const;
 ---
-<Temel dil={dil} rota={rota} davet onYukle={onYukle}>
-  <section class="kahraman" aria-labelledby="kahraman-baslik">
-    <div class="kahraman-gorsel">
-      <Picture src={kahraman} alt={ICERIK.kahramanAlt} formats={['avif', 'webp']} fallbackFormat="webp" widths={KAHRAMAN_GENISLIK} sizes={KAHRAMAN_SIZES} loading="eager" fetchpriority="high" decoding="async" />
-    </div>
-    <div class="kahraman-metin">
-      <div class="ic">
-        <h1 id="kahraman-baslik">{ICERIK.h1}</h1>
-        <p class="giris">{ICERIK.giris}</p>
-        <div class="btn-grup">
-          <Buton href="#oyunlar" tur="birincil" ikon="asagi">{ICERIK.gor}</Buton>
-          <Buton href={yol('hakkimizda', dil)} tur="ikincil">{ICERIK.tani}</Buton>
-        </div>
-        <div class="davet" id="davet" hidden>
-          <p>{m.davetKod} <strong id="davet-kod"></strong></p>
-          <p class="davet-yol">{m.davetYol}</p>
-        </div>
+<Temel dil={dil} rota={rota} davet kendiUstu onYukle={onYukle} ekSema={[oyunListesi(oyunlar.map((o) => o.data.kimlik), dil)]}>
+  <section class="masa" aria-labelledby="ana-baslik">
+    <picture>
+      <source media={DAR} srcset={dikAvif} sizes="100vw" type="image/avif" />
+      <source media={DAR} srcset={dikWebp} sizes="100vw" type="image/webp" />
+      <source srcset={enAvif} sizes="100vw" type="image/avif" />
+      <source srcset={enWebp} sizes="100vw" type="image/webp" />
+      <img class="zemin" src={zeminYedek.src} width={zemin.width} height={zemin.height} alt="" data-sus fetchpriority="high" decoding="async" />
+    </picture>
+    <div class="soz">
+      <h1 id="ana-baslik">{I.h1}</h1>
+      <p>{I.giris}</p>
+      <div class="davet" id="davet" hidden>
+        <p>{m.davetKod} <strong id="davet-kod"></strong></p>
+        <p>{m.davetYol}</p>
       </div>
     </div>
-  </section>
-
-  <section class="bolum" id="oyunlar" aria-labelledby="oyunlar-baslik">
-    <div class="ic">
-      <div class="bolum-baslik">
-        <h2 id="oyunlar-baslik">{ICERIK.oyunlarimiz}</h2>
-        <p>{ICERIK.oyunlarAlt}</p>
-      </div>
-      <div class="oyun-kartlari">
-        {oyunlar.map((o) => <OyunKarti oyun={o} dil={dil} />)}
-      </div>
-    </div>
-  </section>
-
-  <section class="bolum" aria-labelledby="nasil-baslik">
-    <div class="ic">
-      <div class="bolum-baslik"><h2 id="nasil-baslik">{ICERIK.nasil}</h2></div>
-      <ul class="ilkeler">
-        {ICERIK.ilkeler.map((i) => <li><Ikon ad={i.ikon as any} /><h3>{i.baslik}</h3><p>{i.metin}</p></li>)}
+    <div class="maket-saha">
+      <ul class="maket">
+        {oyunlar.map((o) => <Parca oyun={o} dil={dil} sizes={PARCA_SIZES} oncelik />)}
       </ul>
+      <svg class="isin" viewBox="0 0 1440 440" aria-hidden="true" focusable="false">
+        <defs><filter id="isin-isi" x="-5%" y="-400%" width="110%" height="900%"><feGaussianBlur stdDeviation="7" /></filter></defs>
+        <path pathLength="1" stroke="#FF7A1A" stroke-width="14" opacity=".9" filter="url(#isin-isi)" d="M92 176L1206 118" />
+        <path pathLength="1" stroke="#FF7F1F" stroke-width="6" d="M92 176L1206 118" />
+        <path pathLength="1" stroke="#FFF0CF" stroke-width="2.2" d="M92 176L1206 118" />
+      </svg>
     </div>
   </section>
 
-  <section class="bolum" aria-labelledby="basin-baslik">
-    <div class="ic">
-      <div class="bant">
-        <div>
-          <h2 id="basin-baslik">{ICERIK.basinBaslik}</h2>
-          <p>{ICERIK.basinMetin}</p>
-        </div>
-        <div class="btn-grup">
-          <Buton href={yol('basin', dil)} tur="ikincil" ikon="gazete">{m.basinKiti}</Buton>
-          <a class="eposta" href={`mailto:${EPOSTA}`}>{EPOSTA}</a>
-        </div>
-      </div>
+  <div id="oyunlar">
+    {oyunlar.map((o, i) => <OyunBolumu oyun={o} dil={dil} ustten={USTTEN[i]} ters={i === 1} />)}
+  </div>
+
+  <section class="uyg" id="uygulamalar" aria-labelledby="uygulamalar-baslik">
+    <Kesit ustten="oda" />
+    <div class="uyg-bas">
+      <h2 id="uygulamalar-baslik">{m.uygulamalar}</h2>
+      <p>{I.uygGiris}</p>
     </div>
+    <UygulamaListesi dil={dil} />
+  </section>
+
+  <section class="studyo" aria-labelledby="studyo-baslik">
+    <div>
+      <h2 id="studyo-baslik">{I.studyoB}</h2>
+      <p>{I.studyo}</p>
+    </div>
+    <ul class="yol">
+      <li><a {...bag('hakkimizda', dil)}>{m.studyoHakkinda}</a></li>
+      <li><a {...bag('basin', dil)}>{m.basinKiti}</a></li>
+      <li><a href={`mailto:${EPOSTA}`}>{EPOSTA}</a></li>
+    </ul>
   </section>
 </Temel>

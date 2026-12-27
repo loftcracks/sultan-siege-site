@@ -1,0 +1,24 @@
+---
+// Oyunların sade listesi (stüdyo sayfası): ikon, ad, iki cümle, sayfa bağlantısı. Kart ve çerçeve yok, satır çizgisi var.
+import type { CollectionEntry } from 'astro:content';
+import OyunIkonu from './OyunIkonu.astro';
+import Buton from './Buton.astro';
+import { yol, type Dil } from '../rotalar';
+import { t } from '../i18n';
+interface Props { oyunlar: CollectionEntry<'oyunlar'>[]; dil: Dil; }
+const { oyunlar, dil } = Astro.props;
+const m = t(dil);
+---
+<ul class="oyun-satirlari">
+  {oyunlar.map(({ data: d }) => (
+    <li>
+      <OyunIkonu oyun={d.kimlik} boy={72} />
+      <div>
+        <h3>{d.ad}{d.altAd && ` (${d.altAd})`}</h3>
+        <p class="durum-satiri">{d.tur} · {d.magaza ? m.magazada : m.yapimda}</p>
+        <p>{d.anlat}</p>
+        <Buton href={yol(d.kimlik, dil)} tur="ucuncul" ek={d.ad}>{m.oyunuIncele}</Buton>
+      </div>
+    </li>
+  ))}
+</ul>
